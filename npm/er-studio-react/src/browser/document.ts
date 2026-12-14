@@ -1,5 +1,5 @@
 // The page itself: its colour scheme, and the cursor held while a handle is dragged.
-import type { Theme } from "erchart-react";
+import type { Theme } from "er-chart-react";
 
 /** Whether the system asks for a dark page. */
 export function prefersDark(): boolean {

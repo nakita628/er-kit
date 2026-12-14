@@ -2,7 +2,7 @@
 // five enums. It has what trips a diagram up — a hub every table points at, two relations between
 // the same pair, a tree, a composite key, a many-to-many with no join model, relations nothing
 // backs, a table on its own, long names, and notes in Japanese.
-import type { CanvasSchema, SchemaField } from "erchart-react";
+import type { CanvasSchema, SchemaField } from "er-chart-react";
 
 type Model = CanvasSchema["models"][number];
 type Relation = CanvasSchema["relations"][number];

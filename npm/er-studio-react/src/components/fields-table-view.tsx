@@ -1,4 +1,4 @@
-import { fieldTypeLabel } from "erchart-react";
+import { fieldTypeLabel } from "er-chart-react";
 import { MarkedText } from "../ui/index.js";
 import { Chip, Table } from "@heroui/react";
 import type { ReactNode, Ref } from "react";

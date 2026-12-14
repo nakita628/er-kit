@@ -1,4 +1,4 @@
-import type { Theme } from "erchart-react";
+import type { Theme } from "er-chart-react";
 import { Button } from "@heroui/react";
 import type { ReactNode } from "react";
 import { LuMoon, LuPanelLeft, LuSun } from "react-icons/lu";

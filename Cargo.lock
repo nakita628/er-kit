@@ -126,7 +126,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "00d174d5400e5e8fd687ad1049e2f578285fa914201b1af7e8b112a4546bd826"
 
 [[package]]
-name = "erchart"
+name = "er-chart"
 version = "0.1.0"
 dependencies = [
  "d2-rs-core",
@@ -139,30 +139,30 @@ dependencies = [
 ]
 
 [[package]]
-name = "erchart-node"
+name = "er-chart-node"
 version = "0.1.0"
 dependencies = [
- "erchart",
+ "er-chart",
  "napi",
  "napi-build",
  "napi-derive",
 ]
 
 [[package]]
-name = "erchart-python"
+name = "er-chart-python"
 version = "0.1.0"
 dependencies = [
- "erchart",
+ "er-chart",
  "pyo3",
  "pythonize",
  "serde",
 ]
 
 [[package]]
-name = "erchart-wasm"
+name = "er-chart-wasm"
 version = "0.1.0"
 dependencies = [
- "erchart",
+ "er-chart",
  "serde",
  "serde_json",
 ]

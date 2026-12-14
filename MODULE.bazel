@@ -34,10 +34,10 @@ crate.from_cargo(
     cargo_lockfile = "//:Cargo.lock",
     manifests = [
         "//:Cargo.toml",
-        "//shared/rust-erchart:Cargo.toml",
-        "//npm/erchart:Cargo.toml",
-        "//npm/erchart/wasm:Cargo.toml",
-        "//pypi/erchart:Cargo.toml",
+        "//shared/rust-er-chart:Cargo.toml",
+        "//npm/er-chart:Cargo.toml",
+        "//npm/er-chart/wasm:Cargo.toml",
+        "//pypi/er-chart:Cargo.toml",
     ],
 )
 use_repo(crate, "crates")
@@ -66,6 +66,6 @@ pip = use_extension("@rules_python//python/extensions:pip.bzl", "pip")
 pip.parse(
     hub_name = "pypi",
     python_version = "3.12",
-    requirements_lock = "//pypi/erchart:requirements_test.txt",
+    requirements_lock = "//pypi/er-chart:requirements_test.txt",
 )
 use_repo(pip, "pypi")

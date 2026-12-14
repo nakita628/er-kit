@@ -1,5 +1,5 @@
 import "./preview.css";
-import { canvasVariables, resolvePalette } from "erchart-react";
+import { canvasVariables, resolvePalette } from "er-chart-react";
 import type { Decorator, Preview } from "@storybook/react-vite";
 
 /**

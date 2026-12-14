@@ -1,4 +1,4 @@
-import type { SchemaField } from "erchart-react";
+import type { SchemaField } from "er-chart-react";
 import {
   CommandPaletteView,
   DetailsPanel,

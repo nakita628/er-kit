@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["shared/rust-erchart", "npm/erchart", "npm/erchart/wasm", "pypi/erchart"]
+members = ["shared/rust-er-chart", "npm/er-chart", "npm/er-chart/wasm", "pypi/er-chart"]
 
 [workspace.package]
 version = "0.1.0"

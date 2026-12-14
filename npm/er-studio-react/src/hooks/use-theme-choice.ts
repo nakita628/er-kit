@@ -1,4 +1,4 @@
-import type { Theme } from "erchart-react";
+import type { Theme } from "er-chart-react";
 import { useCallback, useLayoutEffect, useState } from "react";
 
 import { applyTheme, prefersDark } from "../browser/document.js";

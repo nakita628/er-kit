@@ -1,9 +1,9 @@
 node_modules
-npm/erchart/node_modules
-pypi/erchart/.venv
+npm/er-chart/node_modules
+pypi/er-chart/.venv
 target
-npm/erchart-react/node_modules
-npm/erchart-react/dist
+npm/er-chart-react/node_modules
+npm/er-chart-react/dist
 npm/er-sql/node_modules
 npm/er-sql/dist
 npm/er-sql-react/node_modules

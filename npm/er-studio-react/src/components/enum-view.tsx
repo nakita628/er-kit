@@ -1,4 +1,4 @@
-import type { SchemaEnum } from "erchart-react";
+import type { SchemaEnum } from "er-chart-react";
 import { Table } from "@heroui/react";
 import type { ReactNode } from "react";
 

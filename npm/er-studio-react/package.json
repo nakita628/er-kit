@@ -39,8 +39,8 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "er-data-react": "workspace:^",
-    "erchart-react": "workspace:^"
+    "er-chart-react": "workspace:^",
+    "er-data-react": "workspace:^"
   },
   "devDependencies": {
     "@codemirror/lang-javascript": "^6.2.5",

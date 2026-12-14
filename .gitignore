@@ -41,7 +41,7 @@ __pycache__/
 .claude/
 
 # The WebAssembly module, built into the npm package
-/npm/erchart/erchart-wasm.mjs
+/npm/er-chart/er-chart-wasm.mjs
 
 # Built npm packages
 /npm/*/dist/

@@ -1,0 +1,66 @@
+{
+  "name": "er-chart-react",
+  "version": "0.1.0",
+  "description": "The ER diagram as React components: an interactive canvas on React Flow, laid out and routed by er-chart, and a collapsible list for narrow screens",
+  "license": "MIT",
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./tailwind.css": "./src/tailwind.css",
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./tailwind.css": "./dist/tailwind.css",
+      "./package.json": "./package.json"
+    }
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc && find dist -name '*.test.*' -delete && cp src/tailwind.css dist/tailwind.css",
+    "fmt": "vp fmt",
+    "fmt:check": "vp fmt --check",
+    "knip": "knip --directory ../.. --workspace npm/er-chart-react --treat-config-hints-as-errors",
+    "lint": "vp lint",
+    "prepack": "pnpm build",
+    "test": "vp test",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "er-chart": "workspace:^"
+  },
+  "devDependencies": {
+    "@heroui/react": "^3.2.7",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@xyflow/react": "^12.12.1",
+    "oxlint-tsgolint": "7.0.2009",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-icons": "^5.7.0",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^5.9.0",
+    "vite-plus": "1.10.0"
+  },
+  "peerDependencies": {
+    "@heroui/react": "^3.2.0",
+    "@xyflow/react": "^12.10.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-icons": "^5.0.0",
+    "tailwindcss": "^4.1.0"
+  }
+}

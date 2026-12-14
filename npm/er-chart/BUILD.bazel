@@ -1,0 +1,91 @@
+load("@aspect_rules_js//js:defs.bzl", "js_library")
+load("@bazel_skylib//rules:copy_file.bzl", "copy_file")
+load("@crates//:defs.bzl", "all_crate_deps")
+load("@npm//:defs.bzl", "npm_link_all_packages")
+load("@npm//npm/er-chart:vite-plus/package_json.bzl", vite_plus = "bin")
+load("@rules_rust//cargo:defs.bzl", "cargo_build_script", "extract_cargo_lints")
+load("@rules_rust//rust:defs.bzl", "rust_shared_library")
+
+package(default_visibility = ["//visibility:public"])
+
+exports_files(["Cargo.toml"])
+
+npm_link_all_packages(name = "node_modules")
+
+# The lints of the Cargo workspace, so clippy under Bazel holds the code to the same rules.
+extract_cargo_lints(
+    name = "lints",
+    manifest = "Cargo.toml",
+    workspace = "//:Cargo.toml",
+)
+
+# napi-build sets the linker up for an addon whose symbols Node.js resolves when it loads it.
+cargo_build_script(
+    name = "build_script",
+    srcs = ["build.rs"],
+    edition = "2021",
+    deps = all_crate_deps(build = True),
+)
+
+rust_shared_library(
+    name = "er_chart_node",
+    srcs = ["src/lib.rs"],
+    edition = "2021",
+    lint_config = ":lints",
+    proc_macro_deps = all_crate_deps(proc_macro = True),
+    deps = [
+        ":build_script",
+        "//shared/rust-er-chart:er_chart",
+    ] + all_crate_deps(normal = True),
+)
+
+# The shared library under the name Node.js loads an addon by.
+copy_file(
+    name = "addon",
+    src = ":er_chart_node",
+    out = "er-chart.node",
+    allow_symlink = False,
+)
+
+# The WebAssembly module as the JavaScript module `browser.mjs` imports: its bytes in base64, so
+# that a browser build has one more file to bundle and nothing to fetch.
+genrule(
+    name = "wasm_module",
+    srcs = ["//npm/er-chart/wasm:module"],
+    outs = ["er-chart-wasm.mjs"],
+    cmd = "(printf 'export default \"' && base64 < $< | tr -d '\\n' && printf '\";\\n') > $@",
+)
+
+# The package as it is published: the loaders, their types, the addon and the module.
+js_library(
+    name = "pkg",
+    srcs = [
+        "browser.d.mts",
+        "browser.mjs",
+        "er-chart-wasm.d.mts",
+        "index.d.ts",
+        "index.js",
+        "package.json",
+        ":addon",
+        ":wasm_module",
+    ],
+)
+
+# The addon under vitest, against the fixtures the Rust core is held to.
+vite_plus.vp_test(
+    name = "test",
+    size = "small",
+    args = ["test"],
+    chdir = package_name(),
+    data = [
+        "test/browser.test.mts",
+        "test/index.test.mts",
+        "test/parity.mts",
+        "tsconfig.json",
+        "vite.config.ts",
+        ":node_modules/@types/node",
+        ":node_modules/vite-plus",
+        ":pkg",
+        "//shared/rust-er-chart:fixtures_bin",
+    ],
+)

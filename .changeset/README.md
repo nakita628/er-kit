@@ -7,7 +7,7 @@ under `npm/` ships; a change to tests, fixtures, stories, docs or tooling needs 
 
 ```md
 ---
-"erchart": patch
+"er-chart": patch
 ---
 
 Keep a curved wire level where it leaves a card whose field is the last one.
@@ -24,4 +24,4 @@ edit a `version` or a `CHANGELOG.md` by hand.
   `version-packages` needs a token and commits that are already pushed:
   `GITHUB_TOKEN=$(gh auth token) pnpm version-packages`.
 - Only the `package.json` versions move. The Rust crates and the PyPI package take theirs from
-  `[workspace.package]` in `Cargo.toml`, which is bumped by hand when `erchart` is.
+  `[workspace.package]` in `Cargo.toml`, which is bumped by hand when `er-chart` is.
