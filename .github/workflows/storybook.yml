@@ -1,0 +1,92 @@
+name: Storybook
+
+# The Storybook (storybook/), built on every pull request and every push to main, and published
+# to GitHub Pages from main: https://nakita628.github.io/er-kit/. A pull request only builds it,
+# so a story that no longer builds is caught before it is merged; nothing is deployed for one.
+#
+# Pages is set to deploy from GitHub Actions (Settings > Pages > Source), so there is no
+# gh-pages branch: the build is uploaded as an artifact and the deploy job publishes it.
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  # By hand, on main, to publish again without a new commit.
+  workflow_dispatch: {}
+
+# Nothing is granted by default; each job asks for exactly what it needs.
+permissions: {}
+
+# Only the tip of a pull request is worth building, so a push that supersedes an earlier one
+# cancels its run. On main a run that has started is left to finish, so a deployment is never
+# cut off half-way; the next one waits for it.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    name: Build the Storybook
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read # the checkout, nothing else
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: voidzero-dev/setup-vp@12ac3887d08942687c0a9b09c59b320aacd7bf11 # v1.22.1
+        with:
+          node-version: "24"
+          cache: true
+
+      - run: |
+          vp install --frozen-lockfile
+          corepack enable
+
+      # The WebAssembly build compiles the core crates: the crates it fetches and what it builds
+      # are kept from one run to the next, keyed on what decides them.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: ${{ runner.os }}-cargo-wasm-${{ hashFiles('Cargo.lock', 'rust-toolchain.toml') }}
+          restore-keys: |
+            ${{ runner.os }}-cargo-wasm-
+
+      # The stories import the React packages from their sources, so none of them is built
+      # first. er-chart is the exception: in a browser it is the WebAssembly module, which is
+      # not committed. rustup on the runner installs the toolchain and the wasm32 target
+      # rust-toolchain.toml pins.
+      - name: Build the WebAssembly module
+        run: pnpm --filter er-chart run build:wasm
+
+      # Storybook writes every URL relative to index.html, so the site works under /er-kit/
+      # without a base path.
+      - name: Build the Storybook
+        run: pnpm --filter er-kit-storybook run build
+
+      - if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: storybook/storybook-static
+
+  deploy:
+    name: Deploy to GitHub Pages
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      pages: write # publish the artifact as the Pages site
+      id-token: write # the OIDC token Pages checks the deployment came from this workflow with
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
