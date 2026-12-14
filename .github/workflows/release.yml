@@ -176,15 +176,21 @@ jobs:
   # a Test run, so the condition says `!cancelled()` rather than leaving the default `success()`,
   # which would skip this job along with it. A registry query that fails stops the run rather
   # than being read as "not published yet".
+  #
+  # A run in which the version job opened or updated the Version Packages pull request releases
+  # nothing itself: the merge job starts a run on main for the merge, and that run publishes
+  # everything still missing, so building here as well would build it all twice. `version` is in
+  # `needs` for that output alone; when it failed or was skipped the output is empty and the
+  # plan goes ahead.
   plan:
     name: Plan the release
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    needs: test
+    needs: [version, test]
     if: >-
       ${{ !cancelled() && (
         (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' &&
-          github.event.workflow_run.event == 'push') ||
+          github.event.workflow_run.event == 'push' && needs.version.outputs.pr-number == '') ||
         (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' &&
           needs.test.result == 'success')) }}
     permissions:
