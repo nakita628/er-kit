@@ -264,7 +264,7 @@ jobs:
           - { platform: linux-x64, runner: ubuntu-22.04, library: liber_chart_node.so }
           - { platform: linux-arm64, runner: ubuntu-22.04-arm, library: liber_chart_node.so }
           - { platform: darwin-x64, runner: macos-15-intel, library: liber_chart_node.dylib }
-          - { platform: darwin-arm64, runner: macos-14, library: liber_chart_node.dylib }
+          - { platform: darwin-arm64, runner: macos-15, library: liber_chart_node.dylib }
           - { platform: win32-x64, runner: windows-latest, library: er_chart_node.dll }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -425,7 +425,7 @@ jobs:
           - { name: linux-x86_64, runner: ubuntu-latest, kind: wheel, target: x86_64 }
           - { name: linux-aarch64, runner: ubuntu-24.04-arm, kind: wheel, target: aarch64 }
           - { name: macos-x86_64, runner: macos-15-intel, kind: wheel, target: x86_64 }
-          - { name: macos-aarch64, runner: macos-14, kind: wheel, target: aarch64 }
+          - { name: macos-aarch64, runner: macos-15, kind: wheel, target: aarch64 }
           - { name: windows-x64, runner: windows-latest, kind: wheel, target: x64 }
           - { name: sdist, runner: ubuntu-latest, kind: sdist, target: "" }
     steps:
