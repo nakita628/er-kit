@@ -3,18 +3,8 @@
   "version": "0.1.0",
   "description": "A SQL analyzer for an ER schema: each statement's result columns with their types and nullability, the tables and columns it touches, its parameters, its data flow and its mistakes. Pure TypeScript, no parser library, no database",
   "keywords": [
-    "data-flow",
-    "database",
-    "lineage",
-    "mysql",
-    "postgresql",
     "schema",
-    "sql",
-    "sql-analyzer",
-    "sql-parser",
-    "sqlite",
-    "type-inference",
-    "typescript"
+    "sql"
   ],
   "license": "MIT",
   "repository": {

@@ -3,16 +3,8 @@
   "version": "0.1.0",
   "description": "The ER diagram as React components: an interactive canvas on React Flow, laid out and routed by er-chart, and a collapsible list for narrow screens",
   "keywords": [
-    "database",
-    "diagram",
-    "entity-relationship",
     "er-diagram",
-    "erd",
-    "react",
-    "react-component",
-    "react-flow",
-    "schema",
-    "xyflow"
+    "schema"
   ],
   "license": "MIT",
   "repository": {

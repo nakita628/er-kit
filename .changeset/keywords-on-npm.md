@@ -1,5 +1,4 @@
 ---
-"er-chart": patch
 "er-chart-react": patch
 "er-data-react": patch
 "er-sql": patch
@@ -7,4 +6,4 @@
 "er-studio-react": patch
 ---
 
-List the keywords each package can be searched for on npm: what it draws or analyzes, and what it is built on (React, Tailwind CSS, HeroUI, CodeMirror, WebAssembly).
+List keywords and the repository on npm, so the package can be searched for and links to its source.
