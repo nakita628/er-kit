@@ -1,0 +1,50 @@
+# Rust
+/target/
+
+# Bazel
+/bazel-*
+/.bazelrc.user
+
+# Node.js
+node_modules/
+*.node
+*.tsbuildinfo
+coverage/
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.so
+*.pyd
+*.dylib
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Built packages
+/dist/
+
+# Editors and operating systems
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.swp
+
+# Local environment and tooling
+.env
+.env.*
+!.env.example
+.claude/
+
+# The WebAssembly module, built into the npm package
+/npm/er-diagram/er-diagram-wasm.mjs
+
+# Built npm packages
+/npm/*/dist/
+
+# Storybook
+/storybook/storybook-static/

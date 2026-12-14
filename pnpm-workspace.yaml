@@ -1,0 +1,13 @@
+packages:
+  - "npm/*"
+  - "storybook"
+
+# No dependency runs an install script: nothing is built on install, by pnpm or by Bazel.
+allowBuilds:
+  esbuild: false
+
+overrides:
+  # HeroUI's types reach for these two, and through them for the whole of Adobe's Spectrum design
+  # system; these versions carry the same types without it.
+  "@react-types/color": 3.1.4
+  "@react-types/slider": 3.8.4

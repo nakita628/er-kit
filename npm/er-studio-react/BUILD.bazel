@@ -1,0 +1,56 @@
+load("@aspect_rules_js//js:defs.bzl", "js_library")
+load("@npm//:defs.bzl", "npm_link_all_packages")
+load("@npm//npm/er-studio-react:vite-plus/package_json.bzl", vite_plus = "bin")
+
+package(default_visibility = ["//visibility:public"])
+
+npm_link_all_packages(name = "node_modules")
+
+# The package as the workspace links it: its sources, which `exports` points at until it is
+# published.
+js_library(
+    name = "pkg",
+    srcs = glob(
+        [
+            "src/**/*.ts",
+            "src/**/*.tsx",
+            "src/**/*.css",
+        ],
+        exclude = [
+            "src/**/*.test.ts",
+            "src/**/*.test.tsx",
+        ],
+    ) + ["package.json"],
+)
+
+# The views and their tests under vitest.
+vite_plus.vp_test(
+    name = "test",
+    size = "medium",
+    args = ["test"],
+    chdir = package_name(),
+    data = glob([
+        "src/**/*.ts",
+        "src/**/*.tsx",
+    ]) + [
+        "package.json",
+        "tsconfig.json",
+        "vite.config.ts",
+        ":node_modules/@codemirror/lang-javascript",
+        ":node_modules/@codemirror/lang-sql",
+        ":node_modules/@heroui/react",
+        ":node_modules/@lezer/common",
+        ":node_modules/@lezer/highlight",
+        ":node_modules/@types/node",
+        ":node_modules/@types/react",
+        ":node_modules/@types/react-dom",
+        ":node_modules/@xyflow/react",
+        ":node_modules/er-data-react",
+        ":node_modules/er-diagram-react",
+        ":node_modules/react",
+        ":node_modules/react-aria-components",
+        ":node_modules/react-dom",
+        ":node_modules/react-icons",
+        ":node_modules/vite-plus",
+    ],
+)

@@ -1,0 +1,12 @@
+# Tests may unwrap and panic: that is how they fail.
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true
+allow-panic-in-tests = true
+allow-dbg-in-tests = true
+allow-print-in-tests = true
+avoid-breaking-exported-api = false
+# A function taking more than this is asked to take a struct.
+too-many-arguments-threshold = 7
+# A value bigger than this is passed by reference.
+pass-by-value-size-limit = 64
+trivial-copy-size-limit = 16

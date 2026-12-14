@@ -1,0 +1,6 @@
+# The toolchain Cargo uses; MODULE.bazel pins the same version for Bazel.
+[toolchain]
+channel = "1.100.0"
+components = ["rustfmt", "clippy"]
+# The browser build of the core.
+targets = ["wasm32-unknown-unknown"]

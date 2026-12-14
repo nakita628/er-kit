@@ -1,0 +1,25 @@
+[package]
+name = "er-diagram-wasm"
+description = "WebAssembly binding of er-diagram, for the browser"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+readme = "../../../README.md"
+keywords = ["er-diagram", "wasm", "browser"]
+categories = ["visualization", "wasm"]
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+path = "src/lib.rs"
+
+[dependencies]
+# Without `png`: a browser draws the SVG itself, and the rasteriser would triple the download.
+er-diagram = { path = "../../../shared/rust-er-diagram" }
+serde = "1"
+# `float_roundtrip`: a coordinate has to be read back as the number JavaScript wrote, to the bit.
+serde_json = { version = "1", features = ["float_roundtrip"] }
+
+[lints]
+workspace = true

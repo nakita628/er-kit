@@ -1,0 +1,35 @@
+{
+  "name": "er-kit",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "bench": "cargo bench -p er-diagram",
+    "build:wheel": "uv build --wheel pypi/er-diagram --out-dir dist",
+    "changeset": "changeset",
+    "check": "pnpm fmt:check && pnpm lint",
+    "fix": "pnpm fmt && cargo fmt --all && pnpm py ruff format && pnpm py ruff check --fix && bazel run //:buildifier",
+    "fmt": "vp fmt && pnpm -r run fmt",
+    "fmt:check": "vp fmt --check && pnpm -r run fmt:check && cargo fmt --all --check && pnpm py ruff format --check && bazel run //:buildifier.check",
+    "knip": "knip --treat-config-hints-as-errors",
+    "lint": "pnpm lint:js && pnpm lint:ts && pnpm lint:py && pnpm lint:rust && pnpm knip",
+    "lint:js": "vp lint && pnpm -r run lint",
+    "lint:py": "pnpm py ruff check && pnpm py mypy",
+    "lint:rust": "cargo clippy --workspace --all-features --all-targets -- -D warnings -W clippy::cargo -A clippy::multiple_crate_versions",
+    "lint:ts": "pnpm -r run typecheck",
+    "py": "uv run --directory pypi/er-diagram",
+    "storybook": "pnpm --filter er-kit-storybook storybook",
+    "test": "bazel test //...",
+    "test:js": "pnpm --filter er-diagram build && pnpm --filter er-diagram build:wasm && pnpm -r test",
+    "test:py": "pnpm py pytest",
+    "test:rust": "cargo test --workspace --all-features",
+    "version-packages": "changeset version && pnpm fmt"
+  },
+  "devDependencies": {
+    "@changesets/changelog-github": "2.0.1",
+    "@changesets/cli": "3.1.0",
+    "knip": "6.52.0",
+    "oxlint-tsgolint": "7.0.2009",
+    "vite-plus": "1.10.0"
+  },
+  "packageManager": "pnpm@11.25.0"
+}

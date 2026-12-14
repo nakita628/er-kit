@@ -1,0 +1,119 @@
+[workspace]
+resolver = "2"
+members = ["shared/rust-er-diagram", "npm/er-diagram", "npm/er-diagram/wasm", "pypi/er-diagram"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/nakita628/er-kit"
+
+# What ships: optimised as one program (fat LTO, one codegen unit). Panics still unwind, so one
+# crossing into Node.js or Python becomes an error there rather than taking the process down.
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+strip = "symbols"
+debug = false
+incremental = false
+overflow-checks = false
+
+[profile.bench]
+inherits = "release"
+strip = "none"
+
+# One set of lints for every crate; each crate opts in with `[lints] workspace = true`, and Bazel
+# reads the same table (`extract_cargo_lints`), so Cargo and Bazel hold the code to the same rules.
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+unused_qualifications = "warn"
+unused_lifetimes = "warn"
+unused_macro_rules = "warn"
+single_use_lifetimes = "warn"
+trivial_casts = "warn"
+trivial_numeric_casts = "warn"
+redundant_lifetimes = "warn"
+let_underscore_drop = "warn"
+macro_use_extern_crate = "warn"
+meta_variable_misuse = "warn"
+missing_debug_implementations = "warn"
+rust_2018_idioms = { level = "warn", priority = -1 }
+
+[workspace.lints.clippy]
+all = { level = "deny", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+
+# --- Pure functions: what a function computes has to be used, and what can be `const` is. ---
+must_use_candidate = "warn"
+return_self_not_must_use = "warn"
+let_underscore_must_use = "warn"
+missing_const_for_fn = "warn"
+# Nothing reaches outside the process but what a function is handed: no printing, no exiting.
+print_stdout = "deny"
+print_stderr = "deny"
+dbg_macro = "deny"
+exit = "deny"
+mem_forget = "deny"
+
+# --- Performance: allocations and copies nobody asked for. ---
+perf = { level = "deny", priority = -1 }
+redundant_clone = "warn"
+needless_collect = "warn"
+needless_pass_by_ref_mut = "warn"
+iter_with_drain = "warn"
+iter_on_single_items = "warn"
+iter_on_empty_collections = "warn"
+or_fun_call = "warn"
+trivial_regex = "warn"
+set_contains_or_insert = "warn"
+clone_on_ref_ptr = "warn"
+rc_buffer = "warn"
+rc_mutex = "warn"
+string_add = "warn"
+str_to_string = "warn"
+format_push_string = "warn"
+large_stack_frames = "warn"
+large_include_file = "warn"
+suboptimal_flops = "allow" # `mul_add` rounds once where the TypeScript rounds twice
+
+# --- Nothing left half done, nothing that can take the host process down by surprise. ---
+todo = "deny"
+unimplemented = "deny"
+unwrap_used = "deny"
+panic = "deny"
+unreachable = "deny"
+get_unwrap = "deny"
+unwrap_in_result = "deny"
+string_slice = "allow" # the slices are cut at byte offsets `find` returned
+undocumented_unsafe_blocks = "deny"
+multiple_unsafe_ops_per_block = "deny"
+empty_structs_with_brackets = "warn"
+rest_pat_in_fully_bound_structs = "warn"
+same_name_method = "warn"
+try_err = "warn"
+if_then_some_else_none = "warn"
+semicolon_inside_block = "warn"
+useless_let_if_seq = "warn"
+use_self = "warn"
+option_if_let_else = "allow" # `map_or_else` over two long closures reads worse than the match
+significant_drop_tightening = "warn"
+equatable_if_let = "warn"
+derive_partial_eq_without_eq = "warn"
+cognitive_complexity = "allow" # the placement passes are one long pass each, on purpose
+
+# The geometry is f64 throughout and counts become coordinates: these casts are the point.
+cast_precision_loss = "allow"
+cast_possible_truncation = "allow"
+cast_sign_loss = "allow"
+# Coordinates are compared exactly on purpose: a wire is vertical when its ends share an x.
+float_cmp = "allow"
+module_name_repetitions = "allow"
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+similar_names = "allow"
+many_single_char_names = "allow"
+# `(a + b) / 2.0` is kept as written: `f64::midpoint` rounds differently, and the drawing has to
+# come out the same as the TypeScript tools' to the last digit.
+manual_midpoint = "allow"
+too_many_lines = "allow"

@@ -1,0 +1,71 @@
+"""er-kit: ER diagram tooling shared across languages, built from one Rust core."""
+
+module(
+    name = "er_kit",
+    version = "0.1.0",
+)
+
+bazel_dep(name = "bazel_skylib", version = "1.9.2")
+bazel_dep(name = "bazel_lib", version = "3.8.0")
+bazel_dep(name = "rules_rust", version = "0.75.0")
+bazel_dep(name = "aspect_rules_js", version = "3.6.1")
+bazel_dep(name = "rules_nodejs", version = "6.7.7")
+bazel_dep(name = "rules_python", version = "2.5.1")
+bazel_dep(name = "platforms", version = "1.1.0")
+
+bazel_dep(name = "buildifier_prebuilt", version = "10.2.0", dev_dependency = True)
+
+# Rust: one toolchain for every crate in the repository.
+rust = use_extension("@rules_rust//rust:extensions.bzl", "rust")
+rust.toolchain(
+    edition = "2021",
+    # The browser build of the core is compiled to WebAssembly.
+    extra_target_triples = ["wasm32-unknown-unknown"],
+    versions = ["1.100.0"],
+)
+use_repo(rust, "rust_toolchains")
+
+register_toolchains("@rust_toolchains//:all")
+
+# Third-party crates come from the Cargo workspace, so `cargo` and Bazel build the same versions.
+crate = use_extension("@rules_rust//crate_universe:extensions.bzl", "crate")
+crate.from_cargo(
+    name = "crates",
+    cargo_lockfile = "//:Cargo.lock",
+    manifests = [
+        "//:Cargo.toml",
+        "//shared/rust-er-diagram:Cargo.toml",
+        "//npm/er-diagram:Cargo.toml",
+        "//npm/er-diagram/wasm:Cargo.toml",
+        "//pypi/er-diagram:Cargo.toml",
+    ],
+)
+use_repo(crate, "crates")
+
+# Node.js, for the tests of the npm bindings.
+node = use_extension("@rules_nodejs//nodejs:extensions.bzl", "node")
+node.toolchain(node_version = "22.21.1")
+
+# npm packages, from the pnpm lockfile: what `pnpm install` resolves is what Bazel links.
+npm = use_extension("@aspect_rules_js//npm:extensions.bzl", "npm")
+npm.npm_translate_lock(
+    name = "npm",
+    pnpm_lock = "//:pnpm-lock.yaml",
+)
+use_repo(npm, "npm")
+
+# Python, for the tests of the PyPI bindings. The addon itself is built on the stable ABI and
+# needs no interpreter to compile.
+python = use_extension("@rules_python//python/extensions:python.bzl", "python")
+python.toolchain(
+    is_default = True,
+    python_version = "3.12",
+)
+
+pip = use_extension("@rules_python//python/extensions:pip.bzl", "pip")
+pip.parse(
+    hub_name = "pypi",
+    python_version = "3.12",
+    requirements_lock = "//pypi/er-diagram:requirements_test.txt",
+)
+use_repo(pip, "pypi")

@@ -1,0 +1,26 @@
+[package]
+name = "er-diagram-python"
+description = "Python binding of er-diagram"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+readme = "README.md"
+keywords = ["er-diagram", "pyo3", "python"]
+categories = ["visualization"]
+publish = false
+
+[lib]
+name = "er_diagram_python"
+crate-type = ["cdylib"]
+path = "src/lib.rs"
+
+[dependencies]
+er-diagram = { path = "../../shared/rust-er-diagram", features = ["png"] }
+# abi3: one wheel per platform serves every CPython from 3.10 on.
+pyo3 = { version = "0.30", features = ["abi3-py310", "extension-module"] }
+pythonize = "0.30"
+serde = "1"
+
+[lints]
+workspace = true

@@ -1,0 +1,11 @@
+/*
+ * er-data-react for a Tailwind CSS v4 project, after Tailwind and HeroUI:
+ *
+ *   @import 'tailwindcss';
+ *   @import '@heroui/react/styles';
+ *   @import 'er-data-react/tailwind.css';
+ *
+ * The components carry their own utility classes and take their colours as custom properties;
+ * this points Tailwind at them.
+ */
+@source './';
