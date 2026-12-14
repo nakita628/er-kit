@@ -67,7 +67,7 @@ importers:
         specifier: 1.10.0
         version: 1.10.0(@types/node@24.19.2)(@vitest/ui@5.1.2(vitest@5.1.2))(esbuild@0.28.2)(jiti@2.7.0)(oxlint-tsgolint@7.0.2009)(typescript@5.9.3)(yaml@2.9.1)
 
-  npm/er-diagram:
+  npm/erchart:
     devDependencies:
       '@types/node':
         specifier: ^24.0.0
@@ -82,11 +82,11 @@ importers:
         specifier: 1.10.0
         version: 1.10.0(@types/node@24.19.2)(@vitest/ui@5.1.2(vitest@5.1.2))(esbuild@0.28.2)(jiti@2.7.0)(oxlint-tsgolint@7.0.2009)(typescript@5.9.3)(yaml@2.9.1)
 
-  npm/er-diagram-react:
+  npm/erchart-react:
     dependencies:
-      er-diagram:
+      erchart:
         specifier: workspace:^
-        version: link:../er-diagram
+        version: link:../erchart
     devDependencies:
       '@heroui/react':
         specifier: ^3.2.7
@@ -212,9 +212,9 @@ importers:
       er-data-react:
         specifier: workspace:^
         version: link:../er-data-react
-      er-diagram-react:
+      erchart-react:
         specifier: workspace:^
-        version: link:../er-diagram-react
+        version: link:../erchart-react
     devDependencies:
       '@codemirror/lang-javascript':
         specifier: ^6.2.5
@@ -324,9 +324,9 @@ importers:
       er-data-react:
         specifier: workspace:^
         version: link:../npm/er-data-react
-      er-diagram-react:
+      erchart-react:
         specifier: workspace:^
-        version: link:../npm/er-diagram-react
+        version: link:../npm/erchart-react
       er-sql:
         specifier: workspace:^
         version: link:../npm/er-sql

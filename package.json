@@ -3,8 +3,8 @@
   "private": true,
   "license": "MIT",
   "scripts": {
-    "bench": "cargo bench -p er-diagram",
-    "build:wheel": "uv build --wheel pypi/er-diagram --out-dir dist",
+    "bench": "cargo bench -p erchart",
+    "build:wheel": "uv build --wheel pypi/erchart --out-dir dist",
     "changeset": "changeset",
     "check": "pnpm fmt:check && pnpm lint",
     "fix": "pnpm fmt && cargo fmt --all && pnpm py ruff format && pnpm py ruff check --fix && bazel run //:buildifier",
@@ -16,10 +16,10 @@
     "lint:py": "pnpm py ruff check && pnpm py mypy",
     "lint:rust": "cargo clippy --workspace --all-features --all-targets -- -D warnings -W clippy::cargo -A clippy::multiple_crate_versions",
     "lint:ts": "pnpm -r run typecheck",
-    "py": "uv run --directory pypi/er-diagram",
+    "py": "uv run --directory pypi/erchart",
     "storybook": "pnpm --filter er-kit-storybook storybook",
     "test": "bazel test //...",
-    "test:js": "pnpm --filter er-diagram build && pnpm --filter er-diagram build:wasm && pnpm -r test",
+    "test:js": "pnpm --filter erchart build && pnpm --filter erchart build:wasm && pnpm -r test",
     "test:py": "pnpm py pytest",
     "test:rust": "cargo test --workspace --all-features",
     "version-packages": "changeset version && pnpm fmt"

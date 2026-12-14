@@ -1,5 +1,5 @@
 // Light or dark: what was chosen and remembered, or what the system prefers. Pure.
-import type { Theme } from "er-diagram-react";
+import type { Theme } from "erchart-react";
 
 export function resolveTheme(stored: string | null, prefersDark: boolean): Theme {
   if (stored === "light" || stored === "dark") return stored;

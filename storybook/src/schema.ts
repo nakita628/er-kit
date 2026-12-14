@@ -1,4 +1,4 @@
-import type { CanvasSchema, SchemaField } from "er-diagram-react";
+import type { CanvasSchema, SchemaField } from "erchart-react";
 
 function field(name: string, type: string, extra: Partial<SchemaField> = {}): SchemaField {
   return {

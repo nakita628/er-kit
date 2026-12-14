@@ -1,0 +1,25 @@
+[package]
+name = "erchart-wasm"
+description = "WebAssembly binding of erchart, for the browser"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+readme = "../../../README.md"
+keywords = ["erchart", "wasm", "browser"]
+categories = ["visualization", "wasm"]
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+path = "src/lib.rs"
+
+[dependencies]
+# Without `png`: a browser draws the SVG itself, and the rasteriser would triple the download.
+erchart = { path = "../../../shared/rust-erchart" }
+serde = "1"
+# `float_roundtrip`: a coordinate has to be read back as the number JavaScript wrote, to the bit.
+serde_json = { version = "1", features = ["float_roundtrip"] }
+
+[lints]
+workspace = true

@@ -1,0 +1,42 @@
+load("@bazel_lib//lib:transitions.bzl", "platform_transition_filegroup")
+load("@crates//:defs.bzl", "all_crate_deps")
+load("@rules_rust//cargo:defs.bzl", "extract_cargo_lints")
+load("@rules_rust//rust:defs.bzl", "rust_shared_library", "rust_test")
+
+package(default_visibility = ["//npm/erchart:__pkg__"])
+
+exports_files(["Cargo.toml"])
+
+# The lints of the Cargo workspace, so clippy under Bazel holds the code to the same rules.
+extract_cargo_lints(
+    name = "lints",
+    manifest = "Cargo.toml",
+    workspace = "//:Cargo.toml",
+)
+
+rust_shared_library(
+    name = "erchart_wasm",
+    srcs = ["src/lib.rs"],
+    edition = "2021",
+    lint_config = ":lints",
+    # Only ever built for WebAssembly, which `module` below sees to.
+    target_compatible_with = ["@platforms//cpu:wasm32"],
+    deps = ["//shared/rust-erchart:erchart_svg"] + all_crate_deps(normal = True),
+)
+
+# The module itself: the library above, built for wasm32 whatever the build is for.
+platform_transition_filegroup(
+    name = "module",
+    srcs = [":erchart_wasm"],
+    target_platform = "@rules_rust//rust/platform:wasm32",
+)
+
+# The boundary, crossed natively: the same three functions, without a WebAssembly runtime.
+rust_test(
+    name = "test",
+    size = "small",
+    srcs = ["src/lib.rs"],
+    edition = "2021",
+    lint_config = ":lints",
+    deps = ["//shared/rust-erchart:erchart_svg"] + all_crate_deps(normal = True),
+)

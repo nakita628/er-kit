@@ -39,7 +39,7 @@
   },
   "dependencies": {
     "er-data-react": "workspace:^",
-    "er-diagram-react": "workspace:^"
+    "erchart-react": "workspace:^"
   },
   "devDependencies": {
     "@codemirror/lang-javascript": "^6.2.5",

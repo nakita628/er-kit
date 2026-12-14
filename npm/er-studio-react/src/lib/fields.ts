@@ -1,5 +1,5 @@
 // A model's fields and relations, as the studio's tables and panels read them. Pure.
-import type { Cardinality, SchemaField, SchemaRelation } from "er-diagram-react";
+import type { Cardinality, SchemaField, SchemaRelation } from "erchart-react";
 
 /** A field with what the studios show beside it: its attributes and the annotations on it. */
 export type StudioField = SchemaField & {

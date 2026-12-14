@@ -1,5 +1,5 @@
 import { ResultTable } from "er-data-react";
-import type { Theme } from "er-diagram-react";
+import type { Theme } from "erchart-react";
 import { Tabs } from "@heroui/react";
 import type { ReactNode } from "react";
 

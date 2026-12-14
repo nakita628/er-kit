@@ -1,6 +1,6 @@
 @import "tailwindcss";
 @import "@heroui/react/styles";
 @import "er-data-react/tailwind.css";
-@import "er-diagram-react/tailwind.css";
+@import "erchart-react/tailwind.css";
 @import "er-sql-react/tailwind.css";
 @import "er-studio-react/tailwind.css";

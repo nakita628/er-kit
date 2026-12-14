@@ -46,7 +46,7 @@ vite_plus.vp_test(
         ":node_modules/@types/react-dom",
         ":node_modules/@xyflow/react",
         ":node_modules/er-data-react",
-        ":node_modules/er-diagram-react",
+        ":node_modules/erchart-react",
         ":node_modules/react",
         ":node_modules/react-aria-components",
         ":node_modules/react-dom",

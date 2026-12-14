@@ -27,7 +27,7 @@ import { FlowView, SqlEditor } from "er-sql-react";
 name, they go on lines of their own under it.
 
 `SqlEditor` and `FlowView` keep the state; every other component is pure. It does not depend on
-the ER diagram: `er-diagram-react` and this package stand side by side.
+the ER diagram: `erchart-react` and this package stand side by side.
 
 [er-sql]: ../er-sql
 

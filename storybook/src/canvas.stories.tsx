@@ -1,5 +1,5 @@
-import { SchemaCanvas } from "er-diagram-react";
-import type { DiagramNodeRef, LayoutPositions } from "er-diagram-react";
+import { SchemaCanvas } from "erchart-react";
+import type { DiagramNodeRef, LayoutPositions } from "erchart-react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
 

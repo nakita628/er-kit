@@ -1,0 +1,26 @@
+[package]
+name = "erchart-node"
+description = "Node.js binding of erchart"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+readme = "../../README.md"
+keywords = ["erchart", "napi", "node"]
+categories = ["visualization"]
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+path = "src/lib.rs"
+
+[dependencies]
+erchart = { path = "../../shared/rust-erchart", features = ["png"] }
+napi = { version = "3", default-features = false, features = ["napi8", "serde-json"] }
+napi-derive = "3"
+
+[build-dependencies]
+napi-build = "2"
+
+[lints]
+workspace = true
