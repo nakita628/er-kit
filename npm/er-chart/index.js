@@ -1,7 +1,27 @@
-// The addon is built by Bazel (`//npm/er-chart:addon`) or by `npm run build`, and sits beside this
-// file as `er-chart.node`. Every export is named one by one, so that Node.js can tell an ES module
-// which names `import { ... } from "er-chart"` may ask for.
-const addon = require("./er-chart.node");
+// A release ships one addon per platform, `er-chart.<platform>-<arch>.node` (release.yml builds
+// each on its own runner). Bazel (`//npm/er-chart:addon`) and `npm run build` leave the one they
+// build beside this file as `er-chart.node`, which is what a checkout loads.
+function loadAddon() {
+  const built = `./er-chart.${process.platform}-${process.arch}.node`;
+  try {
+    return require(built);
+  } catch (error) {
+    if (error.code !== "MODULE_NOT_FOUND") throw error;
+  }
+  try {
+    return require("./er-chart.node");
+  } catch (error) {
+    if (error.code !== "MODULE_NOT_FOUND") throw error;
+    throw new Error(
+      `er-chart has no native addon for ${process.platform}-${process.arch}. In a browser or a bundler, import "er-chart/wasm".`,
+      { cause: error },
+    );
+  }
+}
+
+// Every export is named one by one, so that Node.js can tell an ES module which names
+// `import { ... } from "er-chart"` may ask for.
+const addon = loadAddon();
 
 exports.autoLayout = addon.autoLayout;
 exports.renderSvg = addon.renderSvg;

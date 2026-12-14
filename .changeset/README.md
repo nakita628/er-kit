@@ -16,12 +16,14 @@ Keep a curved wire level where it leaves a card whose field is the last one.
 Write the summary for someone reading the changelog: what changed for a user of the package, in
 one or two sentences. While the packages are `0.x`, a breaking change is a `minor`.
 
-`pnpm changeset status` lists what is pending. `pnpm version-packages` applies every pending
-changeset: it bumps the versions, writes each package's `CHANGELOG.md` and deletes the files. Never
-edit a `version` or a `CHANGELOG.md` by hand.
+After a merge to `main`, [release.yml](../.github/workflows/release.yml) opens or updates the
+**Version Packages** pull request, which applies every pending changeset: it bumps the versions,
+writes each package's `CHANGELOG.md` and deletes the files. It then merges that pull request
+itself, with no approval, and publishes the merge to npm once Test passes on it, so a changeset is
+released as soon as its pull request merges. Never edit a `version` or a `CHANGELOG.md` by hand.
 
-- The changelog links each line to its pull request and commit, which it reads from GitHub, so
-  `version-packages` needs a token and commits that are already pushed:
-  `GITHUB_TOKEN=$(gh auth token) pnpm version-packages`.
-- Only the `package.json` versions move. The Rust crates and the PyPI package take theirs from
-  `[workspace.package]` in `Cargo.toml`, which is bumped by hand when `er-chart` is.
+`pnpm changeset status` lists what is pending.
+
+Only the `package.json` versions move. The Rust crates and the PyPI package take theirs from
+`[workspace.package]` in `Cargo.toml`: bump it by hand in a pull request, and release.yml
+publishes the wheels to PyPI when that version is not there yet.

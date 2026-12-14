@@ -1,0 +1,77 @@
+name: Test
+
+# Every check a change must pass, on every push to main and every pull request. release.yml
+# runs after this workflow has passed on main, and calls it first in a run started on main (the
+# one that publishes the Version Packages merge, which starts no Test run of its own).
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_call: {}
+
+# Nothing is granted by default; each job asks for exactly what it needs.
+permissions: {}
+
+# Only the tip of a branch or pull request is worth testing, so a push that supersedes an
+# earlier one cancels its run.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Lint the repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read # the checkout, nothing else
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: voidzero-dev/setup-vp@12ac3887d08942687c0a9b09c59b320aacd7bf11 # v1.22.1
+        with:
+          node-version: "24"
+          cache: true
+
+      - run: vp install --frozen-lockfile
+
+      # ruff and mypy run through uv (`pnpm py`), which also builds the Python addon they read.
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+
+      # Every formatter in check mode, then every linter: oxfmt and oxlint per package
+      # (`vp fmt`, `vp lint`), tsc, ruff, mypy, rustfmt, clippy, buildifier and knip. rustup on
+      # the runner installs the toolchain rust-toolchain.toml pins, and Bazelisk the Bazel
+      # .bazelversion pins.
+      - run: |
+          corepack enable
+          pnpm check
+
+  test:
+    name: Build and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read # the checkout, nothing else
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Bazelisk ships on the hosted runner as `bazel` and reads .bazelversion. The cache
+      # holds the fetched rules, the toolchains, the crates and the npm packages, keyed on the
+      # lockfiles that decide them; the action cache inside it is what makes an unchanged
+      # package a cache hit instead of a rerun.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/bazel
+          key: ${{ runner.os }}-bazel-${{ hashFiles('MODULE.bazel.lock', 'pnpm-lock.yaml', 'Cargo.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-bazel-
+
+      # The Rust tests, the addon and the WebAssembly module, each npm package under `vp test`,
+      # and pytest over the Python binding.
+      - run: bazel test //...
