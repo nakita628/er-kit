@@ -2,7 +2,16 @@
   "name": "er-studio-react",
   "version": "0.1.0",
   "description": "The parts of a schema Studio's screen as React components (Tailwind CSS v4, HeroUI): the sidebar, split panes, the command palette, the fields table, the details panel, the documentation views and the query page's result pane. They answer to their own width",
+  "keywords": [
+    "database",
+    "schema"
+  ],
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nakita628/er-kit.git",
+    "directory": "npm/er-studio-react"
+  },
   "files": [
     "dist"
   ],

@@ -2,7 +2,16 @@
   "name": "er-sql",
   "version": "0.1.0",
   "description": "A SQL analyzer for an ER schema: each statement's result columns with their types and nullability, the tables and columns it touches, its parameters, its data flow and its mistakes. Pure TypeScript, no parser library, no database",
+  "keywords": [
+    "schema",
+    "sql"
+  ],
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nakita628/er-kit.git",
+    "directory": "npm/er-sql"
+  },
   "files": [
     "dist"
   ],

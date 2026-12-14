@@ -2,7 +2,16 @@
   "name": "er-sql-react",
   "version": "0.1.0",
   "description": "The SQL views as React components, on er-sql's analysis: a CodeMirror editor that completes the schema and marks what the analysis found, the data-flow graph, the result columns and their lineage, the inferred types, the parameters and the query plan",
+  "keywords": [
+    "sql",
+    "sql-editor"
+  ],
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nakita628/er-kit.git",
+    "directory": "npm/er-sql-react"
+  },
   "files": [
     "dist"
   ],
