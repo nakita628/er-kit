@@ -1,0 +1,76 @@
+load("@bazel_skylib//rules:copy_file.bzl", "copy_file")
+load("@crates//:defs.bzl", "all_crate_deps")
+load("@pypi//:requirements.bzl", "requirement")
+load("@rules_python//python:defs.bzl", "py_library", "py_test")
+load("@rules_rust//cargo:defs.bzl", "extract_cargo_lints")
+load("@rules_rust//rust:defs.bzl", "rust_shared_library")
+
+package(default_visibility = ["//visibility:public"])
+
+exports_files([
+    "Cargo.toml",
+    "requirements_test.txt",
+])
+
+# The lints of the Cargo workspace, so clippy under Bazel holds the code to the same rules.
+extract_cargo_lints(
+    name = "lints",
+    manifest = "Cargo.toml",
+    workspace = "//:Cargo.toml",
+)
+
+rust_shared_library(
+    name = "er_chart_python",
+    srcs = ["src/lib.rs"],
+    edition = "2021",
+    lint_config = ":lints",
+    # An extension module leaves the interpreter's symbols for the interpreter to supply.
+    rustc_flags = select({
+        "@platforms//os:macos": [
+            "-Clink-arg=-undefined",
+            "-Clink-arg=dynamic_lookup",
+        ],
+        "//conditions:default": [],
+    }),
+    deps = ["//shared/rust-er-chart:er_chart"] + all_crate_deps(normal = True),
+)
+
+# The shared library where the package imports it from: `er_chart._native`, on the stable ABI.
+copy_file(
+    name = "native",
+    src = ":er_chart_python",
+    out = "python/er_chart/_native.abi3.so",
+    allow_symlink = False,
+)
+
+# The package as it is published: the typed Python face and the addon.
+py_library(
+    name = "er_chart",
+    srcs = glob(["python/er_chart/*.py"]),
+    data = [
+        "python/er_chart/_native.pyi",
+        "python/er_chart/py.typed",
+        ":native",
+    ],
+    imports = ["python"],
+)
+
+# The addon under pytest, against the fixtures the Rust core is held to.
+py_test(
+    name = "test",
+    size = "small",
+    srcs = [
+        "tests/run_pytest.py",
+        "tests/test_core.py",
+    ],
+    data = [
+        "pyproject.toml",
+        "//shared/rust-er-chart:fixtures",
+    ],
+    env = {"ER_CHART_FIXTURES": "shared/rust-er-chart/tests/fixtures"},
+    main = "tests/run_pytest.py",
+    deps = [
+        ":er_chart",
+        requirement("pytest"),
+    ],
+)

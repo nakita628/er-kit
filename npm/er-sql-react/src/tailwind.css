@@ -1,0 +1,13 @@
+/*
+ * er-sql-react for a Tailwind CSS v4 project, after Tailwind and HeroUI:
+ *
+ *   @import 'tailwindcss';
+ *   @import '@heroui/react/styles';
+ *   @import 'er-sql-react/tailwind.css';
+ *
+ * React Flow's stylesheet (for the data-flow graph) comes in here; the editor is themed by
+ * CodeMirror itself, from the same --erk-* colours.
+ */
+@import "@xyflow/react/dist/style.css";
+
+@source './';

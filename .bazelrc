@@ -1,0 +1,19 @@
+common --enable_platform_specific_config
+build --incompatible_strict_action_env
+build -c opt
+test --test_output=errors
+
+# rustc at the release profile of Cargo.toml: one codegen unit and fat LTO are what the addon ships with.
+build:release -c opt
+build:release --@rules_rust//rust/settings:lto=fat
+build:release --@rules_rust//rust/settings:codegen_units=1
+
+# `bazel build --config=lint //...` runs clippy and checks rustfmt on every Rust target; a finding
+# fails the build.
+build:lint --aspects=@rules_rust//rust:defs.bzl%rust_clippy_aspect,@rules_rust//rust:defs.bzl%rustfmt_aspect
+build:lint --output_groups=+clippy_checks,+rustfmt_checks
+build:lint --@rules_rust//rust/settings:clippy.toml=//:clippy.toml
+build:lint --@rules_rust//rust/settings:rustfmt.toml=//:rustfmt.toml
+build:lint --@rules_rust//rust/settings:clippy_flag=-Dwarnings
+
+try-import %workspace%/.bazelrc.user

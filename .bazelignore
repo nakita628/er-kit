@@ -1,0 +1,16 @@
+node_modules
+npm/er-chart/node_modules
+pypi/er-chart/.venv
+target
+npm/er-chart-react/node_modules
+npm/er-chart-react/dist
+npm/er-sql/node_modules
+npm/er-sql/dist
+npm/er-sql-react/node_modules
+npm/er-sql-react/dist
+storybook/node_modules
+storybook/storybook-static
+npm/er-data-react/node_modules
+npm/er-data-react/dist
+npm/er-studio-react/node_modules
+npm/er-studio-react/dist

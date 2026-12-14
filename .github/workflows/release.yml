@@ -1,0 +1,486 @@
+name: release
+
+# Releases to npm and to PyPI, with nobody approving or merging anything. After Test has passed
+# on main, jobs that each hold only what they need run in turn:
+#
+#   version         opens or updates the "Version Packages" pull request while changesets are
+#                   pending (.changeset/*.md, see .changeset/README.md): it bumps the npm
+#                   versions, writes each CHANGELOG.md, deletes the files.
+#   merge           merges that pull request and starts this workflow again on main for it.
+#   test            only in a run started on main: Test itself, on the commit to publish.
+#   plan            asks the registries what is not out yet: the npm packages whose version npm
+#                   does not have, and whether PyPI has the version in Cargo.toml.
+#   addons          builds er-chart's native addon on one runner per platform.
+#   publish-npm     builds the packages, puts the addons into er-chart, and publishes every
+#                   workspace package whose version is not on npm yet.
+#   github-release  tags `<name>@<version>` and creates the GitHub release, with that version's
+#                   CHANGELOG.md section, for each package publish-npm just released.
+#   wheels          builds the Python wheel on one runner per platform, and the sdist.
+#   publish-pypi    publishes them.
+#
+# npm follows changesets: a version moves when the Version Packages pull request merges. PyPI
+# follows `[workspace.package] version` in Cargo.toml, which the wheel takes its version from and
+# which is bumped by hand, in a pull request of its own. Both publish with trusted publishing
+# (OIDC), so no token is stored anywhere. Every publish skips what is already out, so a run that
+# failed part-way is finished by re-running its failed jobs.
+#
+# The merge is made with the workflow's token, and GitHub starts no workflow for what that token
+# does except a workflow_dispatch: the merge starts no Test run, and a Test run the token started
+# would start nothing when it ended. So the merge job starts this workflow on main itself, and a
+# run started that way (or by hand, to retry a release) tests the commit before publishing it.
+#
+# `workflow_run` is the trigger zizmor warns about because it hands a token to code from a
+# pull request when misused; here every job runs only for a `push` to main whose Test run
+# passed, or in a run started on main after its `test` job passed, and checks out code that is
+# already on main.
+on:
+  workflow_run: # zizmor: ignore[dangerous-triggers]
+    workflows: [Test]
+    types: [completed]
+    branches: [main]
+  # Started on main by the merge job once it has merged the Version Packages pull request.
+  workflow_dispatch: {}
+
+# Nothing is granted by default; each job asks for exactly what it needs.
+permissions: {}
+
+# One release at a time, and never cancel one that has started publishing. `queue: max` keeps
+# every run that waits: by default a run that queues up cancels the one already waiting, which
+# could be the run the merge job started.
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+  queue: max
+
+jobs:
+  version:
+    name: Version Packages pull request
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
+    permissions:
+      contents: write # commit the version bump to the changeset-release/main branch
+      pull-requests: write # open or update the Version Packages pull request
+    outputs:
+      pr-number: ${{ steps.changesets.outputs.pr-number }}
+    steps:
+      # The default ref, the tip of main: changesets/action builds the branch on `GITHUB_SHA`,
+      # so the checkout must hold that commit. Nothing here publishes: the run the merge job
+      # starts tests the merge on main before anything reaches a registry.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: voidzero-dev/setup-vp@12ac3887d08942687c0a9b09c59b320aacd7bf11 # v1.22.1
+        with:
+          node-version: "24"
+          cache: true
+
+      - run: |
+          vp install --frozen-lockfile
+          corepack enable
+
+      # Without pending changesets this does nothing. With them it runs `version-packages`
+      # (changeset version, then the formatters over the written files) and commits the result
+      # through the GitHub API, so no git credentials are needed. No `publish-script`:
+      # publishing is publish-npm's, which holds the OIDC token this job never sees.
+      - id: changesets
+        uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
+        with:
+          version-script: pnpm version-packages
+          commit-message: "chore: version packages"
+          pr-title: "chore: version packages"
+
+  # Merges the pull request the version job opened or updated (`pr-number` is set only then), so
+  # a changeset that lands on main is released without anyone approving or merging the bump. A
+  # job of its own, which checks nothing out and runs nothing but gh, so the npm code the version
+  # job runs never holds `actions: write`. Only the Actions bot's own open pull request from
+  # changeset-release/main in this repository into main is merged. A merge right after the push
+  # can find GitHub still working out whether the pull request is mergeable, so it is tried a few
+  # times. The merge starts no workflow (see the top of this file), so the last command starts
+  # this one.
+  #
+  # No workflow runs on that pull request, so a ruleset that requires Test's jobs before a merge
+  # would never be met. The job reports those checks itself, by the names Test gives them
+  # (REQUIRED_CHECKS: keep the two in step), and only when the pull request changes nothing but
+  # changesets, each package's package.json and its CHANGELOG.md. Nothing untested is published
+  # by that: the run this job starts tests the merge before it publishes.
+  merge:
+    name: Merge the Version Packages pull request
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    needs: version
+    if: needs.version.outputs.pr-number != ''
+    permissions:
+      actions: write # gh workflow run starts this workflow on main after the merge
+      checks: write # report the required checks on the Version Packages commit
+      contents: write # merge the pull request into main
+      pull-requests: write # read and merge the pull request
+    steps:
+      - name: Merge it and start the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          NUMBER: ${{ needs.version.outputs.pr-number }}
+          REQUIRED_CHECKS: |-
+            Lint the repository
+            Build and test
+        run: |
+          set -euo pipefail
+          own=$(gh pr view "$NUMBER" --json state,author,headRefName,baseRefName,isCrossRepository \
+            --jq '.state == "OPEN" and (.isCrossRepository | not) and .author.login == "app/github-actions"
+              and .headRefName == "changeset-release/main" and .baseRefName == "main"')
+          if [ "$own" != true ]; then
+            echo "::error::#$NUMBER is not the Actions bot's open Version Packages pull request from changeset-release/main"
+            exit 1
+          fi
+          other=$(gh pr view "$NUMBER" --json files --jq '[.files[].path
+            | select(test("^(\\.changeset/[^/]+\\.md|npm/[^/]+/(package\\.json|CHANGELOG\\.md))$") | not)] | join(" ")')
+          if [ -n "$other" ]; then
+            echo "::error::#$NUMBER changes more than changesets, versions and changelogs: $other"
+            exit 1
+          fi
+          sha=$(gh pr view "$NUMBER" --json headRefOid --jq .headRefOid)
+          while IFS= read -r check; do
+            gh api --method POST "repos/$GH_REPO/check-runs" \
+              -f "name=$check" -f "head_sha=$sha" -f status=completed -f conclusion=success \
+              -f 'output[title]=Version Packages' \
+              -f 'output[summary]=Reported by the merge job of release.yml: this pull request changes changesets, versions and changelogs only, and the release run tests the merge before it publishes.' \
+              >/dev/null
+          done <<<"$REQUIRED_CHECKS"
+          for attempt in 1 2 3 4 5 6; do
+            if gh pr merge "$NUMBER" --squash; then
+              break
+            fi
+            if [ "$attempt" -eq 6 ]; then
+              echo "::error::Could not merge #$NUMBER"
+              exit 1
+            fi
+            sleep 10
+          done
+          gh workflow run release.yml --ref main
+
+  # Test, in a run started on main: the run that publishes a merge the version job made has to
+  # test that commit itself, since no Test run follows that merge (see the top of this file).
+  # A job that calls a reusable workflow takes no runs-on or timeout-minutes; Test's jobs carry
+  # their own.
+  test:
+    name: Test
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/test.yml # zizmor: ignore[self-repository]
+    permissions:
+      contents: read # the checkouts in Test's jobs
+
+  # What is not out yet. Only a commit that was pushed to main and whose Test run passed is
+  # releasable, or the tip of main once the `test` job has passed on it. `test` is skipped after
+  # a Test run, so the condition says `!cancelled()` rather than leaving the default `success()`,
+  # which would skip this job along with it. A registry query that fails stops the run rather
+  # than being read as "not published yet".
+  plan:
+    name: Plan the release
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    needs: test
+    if: >-
+      ${{ !cancelled() && (
+        (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' &&
+          github.event.workflow_run.event == 'push') ||
+        (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' &&
+          needs.test.result == 'success')) }}
+    permissions:
+      contents: read # the checkout, nothing else
+    outputs:
+      sha: ${{ steps.plan.outputs.sha }}
+      npm: ${{ steps.plan.outputs.npm }}
+      addon: ${{ steps.plan.outputs.addon }}
+      pypi: ${{ steps.plan.outputs.pypi }}
+    steps:
+      # The commit Test passed on: the Test run's after a push, and the run's own `github.sha`,
+      # which the `test` job checked out, in a run started on main.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          persist-credentials: false
+
+      - name: Read the versions and ask the registries
+        id: plan
+        run: |
+          set -euo pipefail
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+          # npm: every public package under npm/ whose version the registry does not have.
+          released=()
+          addon=false
+          for dir in npm/*/; do
+            if [ "$(jq -r '.private // false' "$dir/package.json")" = true ]; then continue; fi
+            name=$(jq -r .name "$dir/package.json")
+            version=$(jq -r .version "$dir/package.json")
+            if out=$(npm view "$name@$version" version 2>&1); then
+              if [ -n "$out" ]; then continue; fi
+            elif ! grep -q E404 <<<"$out"; then
+              echo "$out" >&2
+              exit 1
+            fi
+            released+=("$name@$version")
+            if [ "$name" = er-chart ]; then addon=true; fi
+          done
+          npm=$(jq -cn '$ARGS.positional' --args "${released[@]}")
+
+          # PyPI: er-chart at the version the wheel is built with.
+          version=$(python3 -c 'import tomllib; print(tomllib.load(open("Cargo.toml", "rb"))["workspace"]["package"]["version"])')
+          status=$(curl -sS -o /dev/null -w '%{http_code}' "https://pypi.org/pypi/er-chart/$version/json")
+          case "$status" in
+            200) pypi=false ;;
+            404) pypi=true ;;
+            *)
+              echo "::error::PyPI answered $status for er-chart $version. Check https://status.python.org/ and re-run the workflow"
+              exit 1
+              ;;
+          esac
+
+          {
+            echo "npm=$npm"
+            echo "addon=$addon"
+            echo "pypi=$pypi"
+          } >> "$GITHUB_OUTPUT"
+          echo "npm: $npm"
+          echo "PyPI: er-chart $version, unpublished=$pypi"
+
+  # er-chart's native addon, once per platform: index.js loads
+  # `er-chart.<platform>-<arch>.node`, named the way Node.js names the two. The Linux runners are
+  # the oldest hosted ones, so the addon asks for no newer a glibc than theirs.
+  addons:
+    name: Build the addon (${{ matrix.platform }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    needs: plan
+    if: ${{ !cancelled() && needs.plan.result == 'success' && needs.plan.outputs.addon == 'true' }}
+    permissions:
+      contents: read # the checkout, nothing else
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { platform: linux-x64, runner: ubuntu-22.04, library: liber_chart_node.so }
+          - { platform: linux-arm64, runner: ubuntu-22.04-arm, library: liber_chart_node.so }
+          - { platform: darwin-x64, runner: macos-15-intel, library: liber_chart_node.dylib }
+          - { platform: darwin-arm64, runner: macos-14, library: liber_chart_node.dylib }
+          - { platform: win32-x64, runner: windows-latest, library: er_chart_node.dll }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.plan.outputs.sha }}
+          persist-credentials: false
+
+      # rustup on the runner installs the toolchain rust-toolchain.toml pins.
+      - name: Build
+        shell: bash
+        env:
+          PLATFORM: ${{ matrix.platform }}
+          LIBRARY: ${{ matrix.library }}
+        run: |
+          set -euo pipefail
+          cargo build --release --locked -p er-chart-node
+          mkdir addon
+          cp "target/release/$LIBRARY" "addon/er-chart.$PLATFORM.node"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: addon-${{ matrix.platform }}
+          path: addon
+          if-no-files-found: error
+
+  publish-npm:
+    name: Publish to npm
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    needs: [plan, addons]
+    # `addons` is skipped when er-chart itself is not being released.
+    if: >-
+      ${{ !cancelled() && needs.plan.result == 'success' && needs.plan.outputs.npm != '[]' &&
+        (needs.addons.result == 'success' || needs.addons.result == 'skipped') }}
+    environment: release
+    permissions:
+      contents: read # the checkout, nothing else
+      id-token: write # the OIDC token npm trusted publishing signs provenance with
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.plan.outputs.sha }}
+          persist-credentials: false
+
+      - uses: voidzero-dev/setup-vp@12ac3887d08942687c0a9b09c59b320aacd7bf11 # v1.22.1
+        with:
+          node-version: "24"
+          cache: true
+
+      - run: |
+          vp install --frozen-lockfile
+          corepack enable
+
+      # Each TypeScript package's dist/. er-chart is left out: its `build` is the addon for
+      # this runner alone, which the addons job has built for every platform.
+      - name: Build the packages
+        run: pnpm --filter './npm/*' --filter '!er-chart' run build
+
+      # The WebAssembly module is the same on every platform, so it is built here, once.
+      - name: Build the WebAssembly module
+        if: needs.plan.outputs.addon == 'true'
+        run: pnpm --filter er-chart run build:wasm
+
+      - name: Fetch the addons
+        if: needs.plan.outputs.addon == 'true'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: addon-*
+          path: npm/er-chart
+          merge-multiple: true
+
+      - name: Check er-chart holds every addon
+        if: needs.plan.outputs.addon == 'true'
+        run: |
+          set -euo pipefail
+          for platform in linux-x64 linux-arm64 darwin-x64 darwin-arm64 win32-x64; do
+            test -s "npm/er-chart/er-chart.$platform.node" || {
+              echo "::error::npm/er-chart/er-chart.$platform.node is missing"
+              exit 1
+            }
+          done
+          test -s npm/er-chart/er-chart-wasm.mjs
+
+      # `pnpm -r publish` skips every private package and every version that is already on the
+      # registry, rewrites `workspace:^` to the sibling's real version and `exports` to
+      # package.json#publishConfig, and publishes the rest. `--ignore-scripts`: everything is
+      # built above, and er-chart's `prepack` would build this runner's addon over again. pnpm
+      # exchanges the OIDC token itself, so no npm token is configured anywhere.
+      - name: Publish
+        run: |
+          set -euo pipefail
+          pnpm --version
+          pnpm -r publish --access public --no-git-checks --ignore-scripts
+
+  github-release:
+    name: Tag and GitHub release
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    needs: [plan, publish-npm]
+    # `!cancelled()` for the same reason as plan: `test` is skipped after a Test run.
+    if: ${{ !cancelled() && needs.publish-npm.result == 'success' }}
+    permissions:
+      contents: write # create the tag and the release
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.plan.outputs.sha }}
+          persist-credentials: false
+
+      # One tag and release per published package, on the commit that was published, with
+      # that version's section of the package's CHANGELOG.md as the notes. An existing release
+      # is left alone, so re-running the job is safe.
+      - name: Create the releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASED: ${{ needs.plan.outputs.npm }}
+          SHA: ${{ needs.plan.outputs.sha }}
+        run: |
+          set -euo pipefail
+          for tag in $(jq -r '.[]' <<<"$RELEASED"); do
+            name=${tag%@*}
+            version=${tag##*@}
+            if out=$(gh release view "$tag" --json tagName 2>&1); then
+              echo "$tag: already released"
+              continue
+            elif ! grep -q 'release not found' <<<"$out"; then
+              echo "$out" >&2
+              exit 1
+            fi
+            dir=$(grep -l "\"name\": \"$name\"" npm/*/package.json | xargs dirname)
+            awk -v v="$version" '
+              $0 == "## " v { found = 1; next }
+              found && /^## / { exit }
+              found { print }
+            ' "$dir/CHANGELOG.md" > notes.md 2>/dev/null || true
+            if [ ! -s notes.md ]; then
+              echo "Published to npm: https://www.npmjs.com/package/$name/v/$version" > notes.md
+            fi
+            gh release create "$tag" --target "$SHA" --title "$tag" --notes-file notes.md
+          done
+
+  # The Python wheel, once per platform, and the sdist. The addon is built on the stable ABI
+  # (abi3, CPython 3.10+), so one wheel per platform serves every interpreter. Linux wheels are
+  # built inside maturin's manylinux container; elsewhere the runner's own interpreter is the
+  # one the build links against.
+  wheels:
+    name: Build for PyPI (${{ matrix.name }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    needs: plan
+    if: ${{ !cancelled() && needs.plan.result == 'success' && needs.plan.outputs.pypi == 'true' }}
+    permissions:
+      contents: read # the checkout, nothing else
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: linux-x86_64, runner: ubuntu-latest, kind: wheel, target: x86_64 }
+          - { name: linux-aarch64, runner: ubuntu-24.04-arm, kind: wheel, target: aarch64 }
+          - { name: macos-x86_64, runner: macos-15-intel, kind: wheel, target: x86_64 }
+          - { name: macos-aarch64, runner: macos-14, kind: wheel, target: aarch64 }
+          - { name: windows-x64, runner: windows-latest, kind: wheel, target: x64 }
+          - { name: sdist, runner: ubuntu-latest, kind: sdist, target: "" }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.plan.outputs.sha }}
+          persist-credentials: false
+
+      - if: matrix.kind == 'wheel' && runner.os != 'Linux'
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Build the wheel (maturin)
+        if: matrix.kind == 'wheel'
+        uses: PyO3/maturin-action@e83996d129638aa358a18fbd1dfb82f0b0fb5d3b # v1.51.0
+        with:
+          working-directory: pypi/er-chart
+          target: ${{ matrix.target }}
+          manylinux: auto
+          args: --release --locked --out dist
+
+      - name: Build the sdist (maturin)
+        if: matrix.kind == 'sdist'
+        uses: PyO3/maturin-action@e83996d129638aa358a18fbd1dfb82f0b0fb5d3b # v1.51.0
+        with:
+          working-directory: pypi/er-chart
+          command: sdist
+          args: --out dist
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pypi-${{ matrix.name }}
+          path: pypi/er-chart/dist
+          if-no-files-found: error
+
+  publish-pypi:
+    name: Publish to PyPI
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    needs: [plan, wheels]
+    if: ${{ !cancelled() && needs.wheels.result == 'success' }}
+    environment:
+      name: pypi
+      url: https://pypi.org/p/er-chart
+    permissions:
+      id-token: write # the OIDC token PyPI trusted publishing takes
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: pypi-*
+          path: dist
+          merge-multiple: true
+
+      # skip-existing: a re-run after a partial upload publishes only the files still missing.
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+        with:
+          skip-existing: true

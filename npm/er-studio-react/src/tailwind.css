@@ -1,0 +1,10 @@
+/*
+ * er-studio-react for a Tailwind CSS v4 project, after Tailwind and HeroUI:
+ *
+ *   @import 'tailwindcss';
+ *   @import '@heroui/react/styles';
+ *   @import 'er-studio-react/tailwind.css';
+ *
+ * The components carry their own utility classes; this points Tailwind at them.
+ */
+@source './';
