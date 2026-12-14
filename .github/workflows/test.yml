@@ -42,6 +42,18 @@ jobs:
       # ruff and mypy run through uv (`pnpm py`), which also builds the Python addon they read.
       - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
 
+      # clippy and the Python addon compile the whole Cargo workspace: the crates they fetch and
+      # what they build are kept from one run to the next, keyed on what decides them.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: ${{ runner.os }}-cargo-lint-${{ hashFiles('Cargo.lock', 'rust-toolchain.toml') }}
+          restore-keys: |
+            ${{ runner.os }}-cargo-lint-
+
       # Every formatter in check mode, then every linter: oxfmt and oxlint per package
       # (`vp fmt`, `vp lint`), tsc, ruff, mypy, rustfmt, clippy, buildifier and knip. rustup on
       # the runner installs the toolchain rust-toolchain.toml pins, and Bazelisk the Bazel
