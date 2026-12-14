@@ -39,6 +39,7 @@
     "fmt:check": "vp fmt --check",
     "knip": "knip --directory ../.. --workspace npm/erchart --treat-config-hints-as-errors",
     "lint": "vp lint",
+    "prepack": "pnpm build && pnpm build:wasm",
     "test": "vp test",
     "typecheck": "tsc --noEmit"
   },
