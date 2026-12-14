@@ -28,6 +28,12 @@ import er_chart
 svg = er_chart.render_svg({"models": models, "relations": relations})
 ```
 
+Wires run along the grid by default; `wireStyle: "curved"` draws them as smooth curves.
+
+```js
+const svg = renderSvg({ models, relations, enums, wireStyle: "curved" });
+```
+
 Each package's README has the rest.
 
 ## License

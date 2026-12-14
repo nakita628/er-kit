@@ -36,9 +36,6 @@ import { SchemaCanvas } from "er-chart-react";
   layout); `toolbar={null}` hides it.
 - `positions` is read when the schema's structure changes. To load the layout of another schema,
   re-mount the canvas with a `key`.
-- `wireStyle` says how the wires run: `"orthogonal"` (the default) along the grid and round the
-  cards, `"curved"` from field to field in a smooth curve. The downloads are drawn the same way.
-  A curved wire is not routed round anything, so it may cross a card or another wire.
 - `palette={{ node: "#0f766e" }}` overrides any of `PALETTES`' colours on the canvas. The
   downloaded SVG/PNG are drawn by er-chart in the theme's own colours: it does not take a palette
   yet.
@@ -47,6 +44,20 @@ import { SchemaCanvas } from "er-chart-react";
 - Also: `touched` (the tables and columns a SQL statement uses), `focus` / `selected`, `minimap`
   / `controls`.
 - Requires React 19.2 or later (`useEffectEvent`).
+
+## Wire style
+
+`wireStyle` says how the wires between the cards run. The downloaded SVG and PNG are drawn the
+same way.
+
+```tsx
+<SchemaCanvas schema={schema} wireStyle="curved" />
+```
+
+| `wireStyle`              | How a wire runs                                                                               |
+| ------------------------ | --------------------------------------------------------------------------------------------- |
+| `"orthogonal"` (default) | Along the grid, turning at right angles, round the cards and apart from the other wires       |
+| `"curved"`               | A smooth curve from field to field. Nothing is routed round, so it may cross a card or a wire |
 
 ## Layout of the source
 

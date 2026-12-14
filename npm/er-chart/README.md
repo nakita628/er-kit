@@ -13,14 +13,25 @@ const png = renderPng({ models, relations, enums, theme: "dark" });
 const positions = autoLayout({ models, relations, enums }); // { [name]: { x, y } }
 ```
 
-`wireStyle` says how the wires run (`layoutWires` takes the same as its third argument):
-`"orthogonal"`, the default, along the grid and round the cards; `"curved"`, from field to field
-in a smooth curve.
-
 The input is the shape both tools already build (`DiagramInput` in `npm/er-chart/index.d.ts`).
 A relation's `origin` reads either tool's word for a relation no foreign key backs (`relations`,
 `annotated`), and the notes under a field are read by prefix (`notePrefixes`), Drizzle's and
 Prisma's both by default.
+
+## Wire style
+
+`wireStyle` says how the wires between the cards run.
+
+```js
+const svg = renderSvg({ models, relations, enums, wireStyle: "curved" });
+```
+
+| `wireStyle`              | How a wire runs                                                                               |
+| ------------------------ | --------------------------------------------------------------------------------------------- |
+| `"orthogonal"` (default) | Along the grid, turning at right angles, round the cards and apart from the other wires       |
+| `"curved"`               | A smooth curve from field to field. Nothing is routed round, so it may cross a card or a wire |
+
+`renderPng` takes the same, and `layoutWires` takes it as its third argument.
 
 ## Use in the browser
 
