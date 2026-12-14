@@ -3,8 +3,16 @@
   "version": "0.1.0",
   "description": "The SQL views as React components, on er-sql's analysis: a CodeMirror editor that completes the schema and marks what the analysis found, the data-flow graph, the result columns and their lineage, the inferred types, the parameters and the query plan",
   "keywords": [
+    "codemirror",
+    "data-flow",
+    "database",
+    "lineage",
+    "query-plan",
+    "react",
+    "react-component",
     "sql",
-    "sql-editor"
+    "sql-editor",
+    "tailwindcss"
   ],
   "license": "MIT",
   "repository": {

@@ -3,8 +3,15 @@
   "version": "0.1.0",
   "description": "The parts of a schema Studio's screen as React components (Tailwind CSS v4, HeroUI): the sidebar, split panes, the command palette, the fields table, the details panel, the documentation views and the query page's result pane. They answer to their own width",
   "keywords": [
+    "command-palette",
     "database",
-    "schema"
+    "database-studio",
+    "documentation",
+    "heroui",
+    "react",
+    "react-component",
+    "schema",
+    "tailwindcss"
   ],
   "license": "MIT",
   "repository": {
