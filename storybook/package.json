@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "storybook build -o storybook-static",
-    "knip": "knip --directory .. --workspace storybook --treat-config-hints-as-errors",
+    "knip": "knip --treat-config-hints-as-errors",
     "storybook": "storybook dev -p 6006",
     "typecheck": "tsc --noEmit"
   },
@@ -32,6 +32,7 @@
     "er-sql": "workspace:^",
     "er-sql-react": "workspace:^",
     "er-studio-react": "workspace:^",
+    "knip": "6.52.0",
     "react": "^19.3.1",
     "react-aria-components": "^1.22.1",
     "react-dom": "^19.3.1",

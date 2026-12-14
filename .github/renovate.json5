@@ -1,0 +1,107 @@
+// Renovate keeps every pinned version in the repository current: npm (pnpm), Cargo, PyPI (uv),
+// the Bazel modules, Bazel itself, the GitHub Actions and the toolchains. A rule below says why
+// it is there.
+{
+  $schema: "https://docs.renovatebot.com/renovate-schema.json",
+  extends: [
+    // config:recommended, plus: actions pinned to a commit, devDependencies pinned to a version,
+    // npm releases held back until they can no longer be unpublished, the config migrated when
+    // Renovate renames an option, and a warning when a dependency is abandoned.
+    "config:best-practices",
+    // Conventional commits, as the rest of the history: `fix(deps)` for what ships, `chore(deps)`
+    // for the rest.
+    ":semanticCommits",
+    // Once a week rather than as each release lands.
+    "schedule:weekly",
+    // The lockfiles (pnpm-lock.yaml, Cargo.lock, uv.lock) refreshed weekly, so what is not named
+    // in a manifest moves too.
+    ":maintainLockFilesWeekly",
+  ],
+  timezone: "Asia/Tokyo",
+  labels: ["dependencies"],
+  // A release has to be three days old, whatever the registry: time for a bad one to be pulled.
+  minimumReleaseAge: "3 days",
+  // A handful at a time, so the Bazel cache and the reviewer keep up.
+  prConcurrentLimit: 5,
+  // A vulnerability does not wait for the schedule.
+  vulnerabilityAlerts: { labels: ["dependencies", "security"], schedule: ["at any time"] },
+  // The lockfile Bazel links the npm packages from changes with package.json, so the pull
+  // request is rebased only when it conflicts rather than each time main moves.
+  rebaseWhen: "conflicted",
+
+  pip_requirements: {
+    // What Bazel installs for the Python tests (`pip.parse` in MODULE.bazel).
+    managerFilePatterns: ["/(^|/)requirements_test\\.txt$/"],
+  },
+
+  customManagers: [
+    {
+      // The Rust toolchain is named twice, for Cargo and for Bazel, and both have to agree.
+      customType: "regex",
+      managerFilePatterns: ["/(^|/)rust-toolchain\\.toml$/", "/(^|/)MODULE\\.bazel$/"],
+      matchStrings: [
+        'channel = "(?<currentValue>\\d+\\.\\d+\\.\\d+)"',
+        'versions = \\["(?<currentValue>\\d+\\.\\d+\\.\\d+)"\\]',
+      ],
+      depNameTemplate: "rust",
+      packageNameTemplate: "rust-lang/rust",
+      datasourceTemplate: "github-releases",
+    },
+    {
+      // The Node.js Bazel runs the npm tests on.
+      customType: "regex",
+      managerFilePatterns: ["/(^|/)MODULE\\.bazel$/"],
+      matchStrings: ['node_version = "(?<currentValue>\\d+\\.\\d+\\.\\d+)"'],
+      depNameTemplate: "node",
+      datasourceTemplate: "node-version",
+    },
+  ],
+
+  packageRules: [
+    {
+      description: "resvg stays on the version @resvg/resvg-js 2.6.2 is built on, so a PNG comes out pixel for pixel as the TypeScript tools made it. It is raised by hand, together with their resvg-js.",
+      matchManagers: ["cargo"],
+      matchPackageNames: ["resvg"],
+      enabled: false,
+    },
+    {
+      description: "The two d2-rs crates are one release and are pinned to the same version.",
+      matchManagers: ["cargo"],
+      matchPackageNames: ["d2-rs-dagre", "d2-rs-core"],
+      groupName: "d2-rs",
+    },
+    {
+      description: "One pull request for the Rust toolchain, in rust-toolchain.toml and MODULE.bazel at once.",
+      matchDepNames: ["rust"],
+      matchManagers: ["custom.regex"],
+      groupName: "Rust toolchain",
+      commitMessageTopic: "Rust toolchain",
+    },
+    {
+      description: "Node.js on Bazel stays on the even-numbered lines, which are the ones that become LTS.",
+      matchDepNames: ["node"],
+      matchManagers: ["custom.regex"],
+      allowedVersions: "/^\\d*[02468]\\./",
+    },
+    {
+      description: "What a published package asks of its user is widened, never raised: a peer range that drops a version drops the users on it.",
+      matchDepTypes: ["peerDependencies"],
+      rangeStrategy: "widen",
+    },
+    {
+      description: "The Bazel rules move together, one pull request for the lot.",
+      matchManagers: ["bazel-module", "bazelisk"],
+      groupName: "Bazel",
+    },
+    {
+      description: "The GitHub Actions in one pull request.",
+      matchManagers: ["github-actions"],
+      groupName: "GitHub Actions",
+    },
+    {
+      description: "pytest is named in pyproject.toml for uv and in requirements_test.txt for Bazel: both in one pull request.",
+      matchManagers: ["pep621", "pip_requirements"],
+      groupName: "Python test dependencies",
+    },
+  ],
+}
