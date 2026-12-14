@@ -1,6 +1,6 @@
 {
   "name": "er-data-react",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Data views for a database as React components (Tailwind CSS v4, HeroUI): the rows of a SELECT, and the grid and forms that edit a table. On a narrow container they turn into cards",
   "keywords": [
     "data-grid",
