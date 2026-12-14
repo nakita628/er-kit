@@ -37,13 +37,14 @@
     "build": "rm -rf dist && tsc && find dist -name '*.test.*' -delete",
     "fmt": "vp fmt",
     "fmt:check": "vp fmt --check",
-    "knip": "knip --directory ../.. --workspace npm/er-sql --treat-config-hints-as-errors",
+    "knip": "knip --treat-config-hints-as-errors",
     "lint": "vp lint",
     "prepack": "pnpm build",
     "test": "vp test",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
+    "knip": "6.52.0",
     "oxlint-tsgolint": "7.0.2009",
     "typescript": "^5.9.0",
     "vite-plus": "1.10.0"

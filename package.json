@@ -10,7 +10,7 @@
     "fix": "pnpm fmt && cargo fmt --all && pnpm py ruff format && pnpm py ruff check --fix && bazel run //:buildifier",
     "fmt": "vp fmt && pnpm -r run fmt",
     "fmt:check": "vp fmt --check && pnpm -r run fmt:check && cargo fmt --all --check && pnpm py ruff format --check && bazel run //:buildifier.check",
-    "knip": "knip --treat-config-hints-as-errors",
+    "knip": "knip --workspace . --treat-config-hints-as-errors && pnpm -r run knip",
     "lint": "pnpm lint:js && pnpm lint:ts && pnpm lint:py && pnpm lint:rust && pnpm knip",
     "lint:js": "vp lint && pnpm -r run lint",
     "lint:py": "pnpm py ruff check && pnpm py mypy",
