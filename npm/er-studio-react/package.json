@@ -1,6 +1,6 @@
 {
   "name": "er-studio-react",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "The parts of a schema Studio's screen as React components (Tailwind CSS v4, HeroUI): the sidebar, split panes, the command palette, the fields table, the details panel, the documentation views and the query page's result pane. They answer to their own width",
   "keywords": [
     "database",

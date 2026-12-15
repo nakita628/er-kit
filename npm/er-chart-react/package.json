@@ -1,6 +1,6 @@
 {
   "name": "er-chart-react",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "The ER diagram as React components: an interactive canvas on React Flow, laid out and routed by er-chart, and a collapsible list for narrow screens",
   "keywords": [
     "er-diagram",
