@@ -90,10 +90,10 @@ fn layout_curved(wires: &[WireEnds], cards: &[Rect]) -> Vec<LaidWire> {
         .collect()
 }
 
-/// The wires laid out along the grid, in the order they came in.
+/// The wires laid out in the style they take when none is asked for, in the order they came in.
 #[must_use]
 pub fn layout_wires(wires: &[WireEnds], cards: &[Rect]) -> Vec<LaidWire> {
-    layout_wires_as(wires, cards, WireStyle::Orthogonal)
+    layout_wires_as(wires, cards, WireStyle::default())
 }
 
 /// The wires laid out in a style, in the order they came in.

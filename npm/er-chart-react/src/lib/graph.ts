@@ -179,7 +179,7 @@ export function highlightEdges(edges: readonly Edge[], selected: readonly string
 export function withGeometry(
   edges: readonly Edge[],
   geometry: ReadonlyMap<string, EdgeGeometry>,
-  wireStyle: WireStyle = "orthogonal",
+  wireStyle: WireStyle = "curved",
 ): Edge[] {
   return edges.map((edge) => ({
     ...edge,
@@ -217,7 +217,7 @@ export function diagramInput(
   nodes: readonly DiagramNodeType[],
   theme: DiagramTheme,
   palette: Partial<Palette> = {},
-  wireStyle: WireStyle = "orthogonal",
+  wireStyle: WireStyle = "curved",
 ): DiagramInput {
   return {
     models: schema.models,

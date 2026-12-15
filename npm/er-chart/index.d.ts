@@ -117,7 +117,7 @@ export type DiagramInput = DiagramSchema & {
   /** Where each block sits; laid out automatically when left out. */
   readonly positions?: LayoutPositions;
   readonly theme?: DiagramTheme;
-  /** How the wires run; `orthogonal` when left out. */
+  /** How the wires run; `curved` when left out. */
   readonly wireStyle?: WireStyle;
 };
 
@@ -152,8 +152,8 @@ export function svgToPng(svg: string, scale?: number): Buffer;
 /** A drawing with the font stacks a rasteriser without per-glyph fallback needs. */
 export function withRasterFonts(svg: string): string;
 /**
- * Every wire laid out and captioned: routed round the cards and drawn apart from the others, or,
- * with `style: "curved"`, drawn from field to field as a curve.
+ * Every wire laid out and captioned: drawn from field to field as a curve, or, with
+ * `style: "orthogonal"`, routed round the cards and drawn apart from the others.
  */
 export function layoutWires(
   wires: readonly WireEnds[],

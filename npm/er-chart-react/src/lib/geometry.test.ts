@@ -120,19 +120,19 @@ describe("diagramGeometry", () => {
     expect(points.at(-1)).toStrictEqual({ x: 840, y: 200 + FIRST_ROW + ROW_HEIGHT });
   });
 
-  test("draws the path through the same corners, with the turns rounded", () => {
-    const geometry = diagramGeometry([edge("r", ["User", "id"], ["Post", "authorId"])], pair);
+  test("draws an orthogonal wire through the same corners, with the turns rounded", () => {
+    const geometry = diagramGeometry(
+      [edge("r", ["User", "id"], ["Post", "authorId"])],
+      pair,
+      "orthogonal",
+    );
     const wire = geometry.get("r");
     expect(wire?.path.startsWith(`M${NODE_WIDTH} ${FIRST_ROW}`)).toBe(true);
     expect(wire?.path).toContain("Q");
   });
 
-  test("draws a curved wire with the curve the engine gives it", () => {
-    const geometry = diagramGeometry(
-      [edge("r", ["User", "id"], ["Post", "authorId"])],
-      pair,
-      "curved",
-    );
+  test("draws a wire with the curve the engine gives it, unless it is asked otherwise", () => {
+    const geometry = diagramGeometry([edge("r", ["User", "id"], ["Post", "authorId"])], pair);
     const wire = geometry.get("r");
     expect(wire?.path.startsWith(`M${NODE_WIDTH} ${FIRST_ROW}L`)).toBe(true);
     expect(wire?.path).toContain("C");
@@ -144,6 +144,7 @@ describe("diagramGeometry", () => {
     const geometry = diagramGeometry(
       [edge("r", ["User", "id"], ["Post", "authorId"])],
       new Map([...pair, ["Between", between]]),
+      "orthogonal",
     );
     expect(entersCard(geometry.get("r")?.points ?? [], between.box)).toBe(false);
   });
@@ -193,6 +194,7 @@ describe("diagramGeometry", () => {
         edge("tree", ["Category", "id"], ["Category", "parentId"], ["tree · one to many"]),
       ],
       cards,
+      "orthogonal",
     );
     // What the loop takes, worked out here rather than asked of the router: from where it leaves
     // the card, down its two rows, out to the far edge of its caption.
@@ -248,7 +250,7 @@ describe("diagramGeometry", () => {
   });
 
   // An enum link carries no caption of its own, but it is still a wire the other captions have
-  // to stay off.
+  // to stay off, where the wires are routed apart: along the grid.
   test("counts a captionless edge as a wire the other captions avoid", () => {
     const caption = ["one to many"];
     const withLink = diagramGeometry(
@@ -257,6 +259,7 @@ describe("diagramGeometry", () => {
         edge("link", ["User", "email"], ["Post", "id"]),
       ],
       pair,
+      "orthogonal",
     );
     const centre = withLink.get("r")?.caption;
     expect(centre).toBeDefined();

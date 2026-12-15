@@ -66,19 +66,19 @@ export function holdsToTheFixtures(core: Core): void {
     });
 
     test("renderSvg draws what the TypeScript tools draw", () => {
-      expect(core.renderSvg({ ...c.schema, positions: c.positions })).toBe(c.svgLight);
-      expect(core.renderSvg({ ...c.schema, positions: c.positions, theme: "dark" })).toBe(
-        c.svgDark,
-      );
-      expect(core.renderSvg({ ...c.schema, positions: c.scattered })).toBe(c.svgScattered);
+      // The fixtures are drawn along the grid, which is no longer what a drawing gets unasked.
+      const drawn = { ...c.schema, wireStyle: "orthogonal" } as const;
+      expect(core.renderSvg({ ...drawn, positions: c.positions })).toBe(c.svgLight);
+      expect(core.renderSvg({ ...drawn, positions: c.positions, theme: "dark" })).toBe(c.svgDark);
+      expect(core.renderSvg({ ...drawn, positions: c.scattered })).toBe(c.svgScattered);
     });
 
     test("renderSvg lays a drawing out when it is given no positions", () => {
-      expect(core.renderSvg(c.schema)).toBe(c.svgLight);
+      expect(core.renderSvg({ ...c.schema, wireStyle: "orthogonal" })).toBe(c.svgLight);
     });
 
     test("layoutWires routes and captions the same", () => {
-      expect(core.layoutWires(c.wires.wires, c.wires.cards)).toStrictEqual(c.laid);
+      expect(core.layoutWires(c.wires.wires, c.wires.cards, "orthogonal")).toStrictEqual(c.laid);
     });
 
     test("edgeCaption and polylinePath read the same", () => {
@@ -206,10 +206,13 @@ export function holdsToTheFixtures(core: Core): void {
   describe("wire styles", () => {
     const { schema, positions, wires, svgLight } = firstDrawn();
 
-    test("lays wires along the grid unless it is asked otherwise", () => {
-      const along = core.layoutWires(wires.wires, wires.cards);
-      expect(core.layoutWires(wires.wires, wires.cards, "orthogonal")).toStrictEqual(along);
-      expect(core.layoutWires(wires.wires, wires.cards, "curved")).not.toStrictEqual(along);
+    test("lays wires as curves unless it is asked otherwise", () => {
+      const curved = core.layoutWires(wires.wires, wires.cards);
+      expect(core.layoutWires(wires.wires, wires.cards, "curved")).toStrictEqual(curved);
+      expect(core.layoutWires(wires.wires, wires.cards, "orthogonal")).not.toStrictEqual(curved);
+      expect(core.renderSvg({ ...schema, positions })).toBe(
+        core.renderSvg({ ...schema, positions, wireStyle: "curved" }),
+      );
     });
 
     test("draws the diagram in the style it is asked for, and refuses one it does not know", () => {

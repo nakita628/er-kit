@@ -31,13 +31,13 @@ types are in `er_chart._types`.
 input.
 
 ```python
-svg = er_chart.render_svg({**schema, "wireStyle": "curved"})
+svg = er_chart.render_svg({**schema, "wireStyle": "orthogonal"})
 ```
 
-| `wireStyle`              | How a wire runs                                                                               |
-| ------------------------ | --------------------------------------------------------------------------------------------- |
-| `"orthogonal"` (default) | Along the grid, turning at right angles, round the cards and apart from the other wires       |
-| `"curved"`               | A smooth curve from field to field. Nothing is routed round, so it may cross a card or a wire |
+| `wireStyle`          | How a wire runs                                                                               |
+| -------------------- | --------------------------------------------------------------------------------------------- |
+| `"curved"` (default) | A smooth curve from field to field. Nothing is routed round, so it may cross a card or a wire |
+| `"orthogonal"`       | Along the grid, turning at right angles, round the cards and apart from the other wires       |
 
 `render_png` takes the same, and `layout_wires` takes it as its third argument.
 

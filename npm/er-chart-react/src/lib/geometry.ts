@@ -79,7 +79,7 @@ function center(box: Box): Point {
 export function diagramGeometry(
   edges: readonly GeometryEdge[],
   cards: ReadonlyMap<string, GeometryCard>,
-  wireStyle: WireStyle = "orthogonal",
+  wireStyle: WireStyle = "curved",
 ): DiagramGeometry {
   const anchored = edges.flatMap((edge) => {
     const source = cards.get(edge.source)?.source.get(edge.sourceHandle ?? "");
@@ -220,7 +220,7 @@ export function routeGeometry(
   edges: readonly GeometryEdge[],
   measured: Pick<MeasuredCards, "cards" | "complete">,
   moving: ReadonlySet<string>,
-  wireStyle: WireStyle = "orthogonal",
+  wireStyle: WireStyle = "curved",
 ): DiagramGeometry | null {
   if (moving.size > 0) return null;
   if (!measured.complete) return EMPTY_GEOMETRY;

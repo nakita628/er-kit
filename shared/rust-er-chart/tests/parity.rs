@@ -157,7 +157,7 @@ fn lays_blocks_out_where_dagre_does() {
 #[test]
 fn lays_wires_out_the_same() {
     for case in cases() {
-        let laid = layout_wires(&case.wires.wires, &case.wires.cards);
+        let laid = layout_wires_as(&case.wires.wires, &case.wires.cards, WireStyle::Orthogonal);
         assert_eq!(laid.len(), case.laid.len(), "case {}", case.seed);
         for (index, (ours, theirs)) in laid.iter().zip(&case.laid).enumerate() {
             assert_eq!(ours, theirs, "case {} wire {index}", case.seed);
@@ -250,7 +250,11 @@ fn a_curved_wire_is_a_curve_between_two_level_stubs() {
     let laid = layout_wires_as(&[wire], &[], WireStyle::Curved);
     assert_eq!(laid[0].path.as_deref(), Some("M0 0L20 0C120 0 120 100 220 100L240 100"));
     // The wires along the grid carry no path of their own, so what they serialise to is unchanged.
-    assert!(layout_wires(&case_wires().0, &case_wires().1).iter().all(|laid| laid.path.is_none()));
+    let (wires, cards) = case_wires();
+    let along = layout_wires_as(&wires, &cards, WireStyle::Orthogonal);
+    assert!(along.iter().all(|laid| laid.path.is_none()));
+    // A curve is what a wire is when no style is asked for.
+    assert_eq!(layout_wires(&wires, &cards), layout_wires_as(&wires, &cards, WireStyle::Curved));
 }
 
 /// The wires and cards of the first fixture.
@@ -272,6 +276,8 @@ fn the_drawing_is_laid_out_in_the_style_it_is_asked_for() {
     assert_eq!(drawn(&case, WireStyle::Orthogonal), case.svg_light);
     assert_ne!(drawn(&case, WireStyle::Curved), case.svg_light);
     assert_eq!(WireStyle::named(Some("curved")), Ok(WireStyle::Curved));
-    assert_eq!(WireStyle::named(None), Ok(WireStyle::Orthogonal));
+    assert_eq!(WireStyle::named(Some("orthogonal")), Ok(WireStyle::Orthogonal));
+    assert_eq!(WireStyle::named(None), Ok(WireStyle::Curved));
+    assert_eq!(WireStyle::default(), WireStyle::Curved);
     assert!(WireStyle::named(Some("wavy")).is_err());
 }

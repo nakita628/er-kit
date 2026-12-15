@@ -32,8 +32,8 @@ cases = pytest.mark.parametrize("case", CASES, ids=[f"case-{case['seed']}" for c
 
 
 def diagram(schema: dict[str, Any], **placed: object) -> er_chart.DiagramInput:
-    """A fixture's schema with where it sits and its theme: the JSON as the tools wrote it."""
-    return cast("er_chart.DiagramInput", {**schema, **placed})
+    """A fixture's schema with where it sits and its theme, wired along the grid as it was drawn."""
+    return cast("er_chart.DiagramInput", {**schema, "wireStyle": "orthogonal", **placed})
 
 
 def first_drawn() -> dict[str, Any]:
@@ -60,19 +60,21 @@ def test_render_svg_draws_what_the_typescript_tools_draw(case: dict[str, Any]) -
 
 @cases
 def test_render_svg_lays_a_drawing_out_without_positions(case: dict[str, Any]) -> None:
-    assert er_chart.render_svg(case["schema"]) == case["svgLight"]
+    assert er_chart.render_svg(diagram(case["schema"])) == case["svgLight"]
 
 
 @cases
 def test_layout_wires_routes_and_captions_the_same(case: dict[str, Any]) -> None:
-    assert er_chart.layout_wires(case["wires"]["wires"], case["wires"]["cards"]) == case["laid"]
+    wires = case["wires"]
+    assert er_chart.layout_wires(wires["wires"], wires["cards"], "orthogonal") == case["laid"]
 
 
 def test_a_curved_wire_comes_with_its_own_path() -> None:
     wire = {"source": {"x": 0, "y": 0}, "target": {"x": 240, "y": 100}}
     [laid] = er_chart.layout_wires([wire], [], "curved")  # type: ignore[list-item]
     assert laid.get("path") == "M0 0L20 0C120 0 120 100 220 100L240 100"
-    assert "path" not in er_chart.layout_wires([wire], [])[0]  # type: ignore[list-item]
+    assert er_chart.layout_wires([wire], []) == [laid]  # type: ignore[list-item]
+    assert "path" not in er_chart.layout_wires([wire], [], "orthogonal")[0]  # type: ignore[list-item]
 
 
 def test_a_wire_style_it_does_not_know_is_refused() -> None:

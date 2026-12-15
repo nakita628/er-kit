@@ -8,7 +8,8 @@ use std::path::PathBuf;
 use std::time::Instant;
 
 use er_chart::{
-    auto_layout, layout_wires, render_svg, DiagramInput, Positions, Rect, Schema, WireEnds,
+    auto_layout, layout_wires_as, render_svg, DiagramInput, Positions, Rect, Schema, WireEnds,
+    WireStyle,
 };
 use serde::Deserialize;
 
@@ -74,7 +75,8 @@ fn main() {
     });
     time("layout_wires", 20, || {
         for case in &cases {
-            black_box(layout_wires(black_box(&case.wires.wires), &case.wires.cards));
+            let wires = black_box(&case.wires.wires);
+            black_box(layout_wires_as(wires, &case.wires.cards, WireStyle::Orthogonal));
         }
     });
     time("render_svg (placed)", 20, || {
