@@ -24,6 +24,10 @@
       "types": "./src/index.ts",
       "default": "./src/index.ts"
     },
+    "./labels": {
+      "types": "./src/labels.ts",
+      "default": "./src/labels.ts"
+    },
     "./tailwind.css": "./src/tailwind.css",
     "./package.json": "./package.json"
   },
@@ -32,6 +36,10 @@
       ".": {
         "types": "./dist/index.d.ts",
         "default": "./dist/index.js"
+      },
+      "./labels": {
+        "types": "./dist/labels.d.ts",
+        "default": "./dist/labels.js"
       },
       "./tailwind.css": "./dist/tailwind.css",
       "./package.json": "./package.json"

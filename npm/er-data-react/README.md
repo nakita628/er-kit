@@ -29,6 +29,8 @@ import { DataGrid, ResultTable } from "er-data-react";
   onInsert={(values) => api.insert(values)} // may return a Promise; the views wait for it
   onUpdate={(key, values) => api.update(key, values)} // only the columns that changed
   onDelete={(keys) => api.delete(keys)}
+  storageKey="studio:columns:users" // remembers the columns folded away
+  fileName="users" // what the page is downloaded as
 />;
 ```
 
@@ -40,6 +42,12 @@ import { DataGrid, ResultTable } from "er-data-react";
 - `DataGrid` edits a cell in place, adds a row in a form, and deletes the selected rows after a
   confirmation. What is sent is decided by pure functions (`planCell`, `planForm`): a value that
   can be seen to be wrong is not sent, and neither is one that did not change.
+- `DataGrid` copies or downloads the page on screen as `ResultTable` does (`fileName`), and
+  copies one cell with the button beside its pencil.
+- `DataGrid` by the keyboard: `/` goes to the search, Enter on a focused cell edits it, ⌘C /
+  Ctrl+C copies it (the text an edit would start from).
+- The columns folded away in `DataGrid` are remembered under `storageKey`, or kept by the host
+  with `hiddenColumns` / `onHiddenColumnsChange`.
 - The pure parts and the row helpers are exported too.
 
 ## License

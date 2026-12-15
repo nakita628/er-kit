@@ -1,4 +1,4 @@
-import { fieldTypeLabel } from "er-chart-react";
+import { fieldTypeLabel } from "er-chart-react/labels";
 import type { ReactNode } from "react";
 import { LuArrowRight } from "react-icons/lu";
 

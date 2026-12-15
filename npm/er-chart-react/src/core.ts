@@ -1,17 +1,16 @@
 // The engine, as the canvas reads it: er-chart's layout, wires, captions and SVG, under the canvas's
 // own stricter types. In a browser er-chart is its WebAssembly build, and every call crosses into
-// it with its arguments as JSON, so what is asked about a field or a model on every render is
-// asked once and kept, by the object it was asked about.
+// it with its arguments as JSON, so what is asked about a model on every render is asked once and
+// kept, by the object it was asked about. A field's labels are not asked of it at all: they are
+// `labels.ts`'s, which a page with no diagram can read without the engine.
 import {
   diagramConstraints as constraintsOf,
   diagramFields as fieldsOf,
-  fieldDetail as detailOf,
-  fieldTypeLabel as typeLabelOf,
   renderSvg,
   uniqueColumns as uniqueOf,
 } from "er-chart";
 
-import type { DiagramField, DiagramIndex, DiagramInput, SchemaField } from "./schema.js";
+import type { DiagramIndex, DiagramInput } from "./schema.js";
 
 export {
   autoLayout,
@@ -27,6 +26,7 @@ export {
   polylinePath,
   positionsFor,
 } from "er-chart";
+export { fieldDetail, fieldTypeLabel } from "./labels.js";
 export type * from "./schema.js";
 
 /** One answer per object: the engine is asked the first time, and the answer kept beside it. */
@@ -41,16 +41,12 @@ function kept<Key extends object, Value>(ask: (key: Key) => Value): (key: Key) =
   };
 }
 
-type Detailed = Pick<DiagramField, "documentation" | "attributes">;
-type Typed = Pick<SchemaField, "type" | "isList" | "isRequired">;
 type Listed = { readonly fields: readonly { readonly name: string; readonly kind: string }[] };
 type Constrained = { readonly indexes?: readonly DiagramIndex[] };
 type Keyed = Constrained & {
   readonly fields: readonly { readonly name: string; readonly isUnique?: boolean }[];
 };
 
-const detail = kept((field: Detailed) => detailOf({ name: "", kind: "scalar", ...field }));
-const typeLabel = kept((field: Typed) => typeLabelOf({ name: "", kind: "scalar", ...field }));
 const shown = kept(
   (model: Listed) =>
     new Set(fieldsOf({ name: "", fields: model.fields.map(asField) }).map((field) => field.name)),
@@ -76,19 +72,6 @@ const unique = kept(
 /** What the engine needs of a field to say whether a card shows it. */
 function asField(field: { readonly name: string; readonly kind: string }) {
   return { name: field.name, kind: field.kind === "object" ? "object" : "scalar" } as const;
-}
-
-/**
- * The faint second line of a field row: the attributes the drawing does not show another way,
- * then the prose of its doc comment. Empty when the field has neither.
- */
-export function fieldDetail(field: Detailed): string {
-  return detail(field);
-}
-
-/** A field's type as a card shows it: `[]` for a list, `?` when nullable. */
-export function fieldTypeLabel(field: Typed): string {
-  return typeLabel(field);
 }
 
 /** The fields a model's card shows: everything but the relation fields. The model's own objects. */

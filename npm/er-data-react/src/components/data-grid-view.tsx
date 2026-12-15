@@ -1,12 +1,17 @@
 import { MarkedText } from "../ui/index.js";
 import { Checkbox, Table } from "@heroui/react";
 import type { ReactNode } from "react";
-import { LuPencil } from "react-icons/lu";
+import { LuCopy, LuPencil } from "react-icons/lu";
 
 import { displayCell, keyLabel, rowId } from "../lib/rows.js";
 import type { DataRow } from "../lib/rows.js";
 import type { DataField } from "../types.js";
 import { CellInput } from "./cell-input.js";
+
+/** The attributes a cell's content carries, for the grid's keys to find the cell the focus is in. */
+function cellMarks(id: string, field: string): Readonly<Record<string, string>> {
+  return { "data-erk-row": id, "data-erk-field": field };
+}
 
 /** The cell being typed into, and what has been typed. */
 export type CellEdit = {
@@ -28,6 +33,8 @@ export type DataGridViewProps = {
   readonly onEditChange: (text: string) => void;
   readonly onEditCommit: () => void;
   readonly onEditCancel: () => void;
+  /** Copies a cell's value; no button for it unless given. */
+  readonly onCopy?: ((row: DataRow, field: DataField) => void) | undefined;
   /** The search the rows were found with, to pick out where it matched. */
   readonly query: string;
   readonly editable: boolean;
@@ -66,22 +73,30 @@ function SelectBox({
   );
 }
 
+const CELL_BUTTON =
+  "invisible shrink-0 cursor-pointer rounded p-0.5 text-(--erk-muted) group-focus-within/cell:visible group-hover/cell:visible hover:text-(--erk-accent)";
+
 function ValueCell({
+  id,
   row,
   field,
   query,
   editable,
   onEdit,
+  onCopy,
 }: {
+  readonly id: string;
   readonly row: DataRow;
   readonly field: DataField;
   readonly query: string;
   readonly editable: boolean;
   readonly onEdit: (row: DataRow, field: DataField) => void;
+  readonly onCopy: ((row: DataRow, field: DataField) => void) | undefined;
 }) {
   const value = row[field.name] ?? null;
   return (
     <span
+      {...cellMarks(id, field.name)}
       className="flex items-center gap-1"
       onDoubleClick={() => {
         if (editable) onEdit(row, field);
@@ -96,7 +111,7 @@ function ValueCell({
         <button
           type="button"
           aria-label={`Edit ${field.name}`}
-          className="invisible shrink-0 cursor-pointer rounded p-0.5 text-(--erk-muted) group-focus-within/cell:visible group-hover/cell:visible hover:text-(--erk-accent)"
+          className={CELL_BUTTON}
           onClick={() => {
             onEdit(row, field);
           }}
@@ -104,14 +119,26 @@ function ValueCell({
           <LuPencil size={12} aria-hidden="true" />
         </button>
       ) : null}
+      {onCopy === undefined ? null : (
+        <button
+          type="button"
+          aria-label={`Copy ${field.name}`}
+          className={CELL_BUTTON}
+          onClick={() => {
+            onCopy(row, field);
+          }}
+        >
+          <LuCopy size={12} aria-hidden="true" />
+        </button>
+      )}
     </span>
   );
 }
 
 /**
  * A page of a table's rows, editable in place: a click on a cell's pencil (or a double click on the
- * cell) opens a box over it, Enter saves, Escape leaves it as it was. Rows are picked with their
- * checkboxes. Pure: the edit, the picked rows and the rows themselves are the caller's.
+ * cell) opens a box over it, Enter saves, Escape leaves it as it was; the button beside the pencil
+ * copies the cell. Rows are picked with their checkboxes. Pure: the edit, the picked rows and the rows themselves are the caller's.
  */
 export function DataGridView(props: DataGridViewProps): ReactNode {
   const { fields, rows, rowKey, selected, editing, editable } = props;
@@ -181,11 +208,13 @@ export function DataGridView(props: DataGridViewProps): ReactNode {
                         />
                       ) : (
                         <ValueCell
+                          id={id}
                           row={row}
                           field={field}
                           query={props.query}
                           editable={editable}
                           onEdit={props.onEdit}
+                          onCopy={props.onCopy}
                         />
                       )}
                     </Table.Cell>

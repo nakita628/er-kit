@@ -60,6 +60,11 @@ export const ReadOnly: Story = {
   ),
 };
 
+/** The columns folded away come back after a reload: they are kept under `storageKey`. */
+export const RememberedColumns: Story = {
+  args: { storageKey: "er-kit:storybook:columns:users", fileName: "users" },
+};
+
 /** On a phone: a card per row, edited in the form. */
 export const Phone: Story = { globals: { viewport: { value: "mobile2", isRotated: false } } };
 
