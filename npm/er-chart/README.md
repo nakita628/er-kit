@@ -23,13 +23,13 @@ Prisma's both by default.
 `wireStyle` says how the wires between the cards run.
 
 ```js
-const svg = renderSvg({ models, relations, enums, wireStyle: "curved" });
+const svg = renderSvg({ models, relations, enums, wireStyle: "orthogonal" });
 ```
 
-| `wireStyle`              | How a wire runs                                                                               |
-| ------------------------ | --------------------------------------------------------------------------------------------- |
-| `"orthogonal"` (default) | Along the grid, turning at right angles, round the cards and apart from the other wires       |
-| `"curved"`               | A smooth curve from field to field. Nothing is routed round, so it may cross a card or a wire |
+| `wireStyle`          | How a wire runs                                                                               |
+| -------------------- | --------------------------------------------------------------------------------------------- |
+| `"curved"` (default) | A smooth curve from field to field. Nothing is routed round, so it may cross a card or a wire |
+| `"orthogonal"`       | Along the grid, turning at right angles, round the cards and apart from the other wires       |
 
 `renderPng` takes the same, and `layoutWires` takes it as its third argument.
 

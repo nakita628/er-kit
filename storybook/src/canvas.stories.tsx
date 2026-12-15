@@ -37,8 +37,8 @@ export const CustomPalette: Story = {
   args: { palette: { node: "#0f766e", accent: "#0f766e", accentSoft: "#ccfbf1" } },
 };
 
-/** A smooth curve from field to field, the way a node editor draws its wires. */
-export const CurvedWires: Story = { args: { wireStyle: "curved" } };
+/** Along the grid, turning at right angles round the cards, in place of the curves. */
+export const OrthogonalWires: Story = { args: { wireStyle: "orthogonal" } };
 
 /**
  * Sixteen models and five enums — a hub, a tree, a composite key, relations nothing backs — with

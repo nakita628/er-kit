@@ -29,8 +29,8 @@ export type SchemaCanvasProps = {
   readonly onPositionsChange?: (positions: LayoutPositions) => void;
   readonly theme?: DiagramTheme;
   /**
-   * How the wires run: `orthogonal` (the default) along the grid and round the cards, `curved`
-   * from field to field in a smooth curve. The downloads are drawn the same way.
+   * How the wires run: `curved` (the default) from field to field in a smooth curve, `orthogonal`
+   * along the grid and round the cards. The downloads are drawn the same way.
    */
   readonly wireStyle?: WireStyle;
   /**
@@ -79,7 +79,7 @@ function SchemaCanvasComponent({
   positions = NO_POSITIONS,
   onPositionsChange,
   theme = "light",
-  wireStyle = "orthogonal",
+  wireStyle = "curved",
   palette = NO_PALETTE,
   focus = null,
   selected = null,

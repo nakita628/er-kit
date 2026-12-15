@@ -237,19 +237,19 @@ pub struct Schema {
 #[serde(rename_all = "lowercase")]
 pub enum WireStyle {
     /// Along the grid, turning at right angles, round the cards and apart from the other wires.
-    #[default]
     Orthogonal,
     /// A smooth curve from one field to the other: level out of one card, level into the other,
     /// and bending between the two, the way a node editor draws its wires.
+    #[default]
     Curved,
 }
 
 impl WireStyle {
-    /// The style a binding was handed by name; orthogonal when it was handed none.
+    /// The style a binding was handed by name; curved when it was handed none.
     pub fn named(name: Option<&str>) -> Result<Self, String> {
         match name {
-            None | Some("orthogonal") => Ok(Self::Orthogonal),
-            Some("curved") => Ok(Self::Curved),
+            Some("orthogonal") => Ok(Self::Orthogonal),
+            None | Some("curved") => Ok(Self::Curved),
             Some(other) => {
                 Err(format!("unknown wire style `{other}`: expected `orthogonal` or `curved`"))
             }
@@ -274,7 +274,7 @@ pub struct DiagramInput {
     pub positions: Option<Positions>,
     #[serde(default, deserialize_with = "null_default")]
     pub theme: Theme,
-    /// How the wires run; orthogonal when left out.
+    /// How the wires run; curved when left out.
     #[serde(default, deserialize_with = "null_default")]
     pub wire_style: WireStyle,
 }

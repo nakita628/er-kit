@@ -41,7 +41,7 @@ export function RelationEdge({
   const [fallback, labelX, labelY] = {
     orthogonal: () => [stepped, steppedX, steppedY] as const,
     curved: () => getBezierPath({ ...ends, sourcePosition, targetPosition }),
-  }[data?.wireStyle ?? "orthogonal"]();
+  }[data?.wireStyle ?? "curved"]();
   const [what, rules] = data?.caption ?? [];
   const caption = geometry?.caption ?? { x: labelX, y: labelY };
   return (

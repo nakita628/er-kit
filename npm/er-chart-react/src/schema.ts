@@ -149,7 +149,7 @@ export type DiagramInput = {
   readonly enums?: readonly SchemaEnum[];
   readonly positions: LayoutPositions;
   readonly theme?: DiagramTheme;
-  /** How the wires run; `orthogonal` when left out. */
+  /** How the wires run; `curved` when left out. */
   readonly wireStyle?: WireStyle;
   /** Colours to draw with in place of the theme's own. */
   readonly palette?: Partial<Palette>;

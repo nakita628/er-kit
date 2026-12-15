@@ -22,7 +22,7 @@ import type { DiagramGeometry } from "../lib/geometry.js";
  */
 export function useDiagramGeometry(
   edges: readonly Edge[],
-  wireStyle: WireStyle = "orthogonal",
+  wireStyle: WireStyle = "curved",
 ): DiagramGeometry {
   const nodes = useNodes();
   const lookup = useStore((state) => state.nodeLookup);

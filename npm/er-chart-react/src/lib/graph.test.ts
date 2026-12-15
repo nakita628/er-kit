@@ -284,14 +284,14 @@ describe("diagramInput", () => {
       enums: schema.enums,
       positions: { User: { x: 20, y: 40 }, Post: { x: 400, y: 40 }, Tag: { x: 0, y: 0 } },
       theme: "dark",
-      wireStyle: "orthogonal",
+      wireStyle: "curved",
       palette: {},
     });
   });
 
   test("draws the wires the way the canvas does", () => {
     const nodes = buildNodes(schema, {});
-    expect(diagramInput(schema, nodes, "light", {}, "curved").wireStyle).toBe("curved");
+    expect(diagramInput(schema, nodes, "light", {}, "orthogonal").wireStyle).toBe("orthogonal");
   });
 
   test("draws with the host’s colours, as the canvas does", () => {
