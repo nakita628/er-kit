@@ -45,6 +45,18 @@ import { SchemaCanvas } from "er-chart-react";
   / `controls`.
 - Requires React 19.2 or later (`useEffectEvent`).
 
+## Labels without the engine
+
+`fieldTypeLabel` and `fieldDetail` are plain string functions. A page that lists fields and draws
+no diagram imports them from `er-chart-react/labels`, which does not load er-chart (in a browser,
+its WebAssembly module).
+
+```ts
+import { fieldDetail, fieldTypeLabel } from "er-chart-react/labels";
+
+fieldTypeLabel({ type: "String", isList: false, isRequired: false }); // "String?"
+```
+
 ## Wire style
 
 `wireStyle` says how the wires between the cards run. The downloaded SVG and PNG are drawn the
@@ -62,7 +74,8 @@ same way.
 ## Layout of the source
 
 ```
-src/core.ts        er-chart as the canvas reads it, with what is asked per field kept
+src/core.ts        er-chart as the canvas reads it, with what is asked per model kept
+src/labels.ts      a field's type label and detail line, without er-chart
 src/schema.ts      the shapes a canvas is handed
 src/lib            pure functions: the graph, the geometry, the class names
 src/components     pure components

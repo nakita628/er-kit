@@ -1,6 +1,6 @@
 import { resolvePalette, themeVariables } from "./theme/index.js";
 import type { Palette, Theme } from "./theme/index.js";
-import { NARROW_WIDTH, useWidth } from "./ui/index.js";
+import { NARROW_WIDTH, useWidth, writeClipboard } from "./ui/index.js";
 import { toast } from "@heroui/react";
 import { memo, useMemo, useState } from "react";
 import type { NamedExoticComponent, ReactNode } from "react";
@@ -13,8 +13,13 @@ import { Pager } from "./components/pager.js";
 import { RecordForm } from "./components/record-form.js";
 import { useEditing } from "./hooks/use-editing.js";
 import type { EditHandlers, Editing } from "./hooks/use-editing.js";
+import { toastOutcome, useExport } from "./hooks/use-export.js";
+import type { ExportOutcome } from "./hooks/use-export.js";
+import { useGridKeys } from "./hooks/use-grid-keys.js";
+import type { CellPlace } from "./hooks/use-grid-keys.js";
+import { useHiddenColumns } from "./hooks/use-hidden-columns.js";
 import { draftErrors } from "./lib/input.js";
-import { keyLabel, rowId } from "./lib/rows.js";
+import { editableText, keyLabel, rowId } from "./lib/rows.js";
 import type { DataRow } from "./lib/rows.js";
 import type { DataField } from "./types.js";
 
@@ -37,6 +42,22 @@ export type DataGridProps = Omit<EditHandlers, "onError"> & {
   readonly search: string;
   readonly onSearchChange: (search: string) => void;
   readonly loading?: boolean;
+  /**
+   * Remembers the columns folded away in the browser, under this key: give each table its own
+   * (`studio:columns:users`). Without it, and without `hiddenColumns`, they come back on a reload.
+   */
+  readonly storageKey?: string;
+  /** The columns folded away, when the host keeps them itself; `storageKey` is then not read. */
+  readonly hiddenColumns?: readonly string[];
+  /** Called with every column folded away each time the choice changes. */
+  readonly onHiddenColumnsChange?: (hidden: readonly string[]) => void;
+  /** The file the page is downloaded as, without the extension: `table` unless given. */
+  readonly fileName?: string;
+  /**
+   * Called once a cell or the page is copied, or could not be: a HeroUI toast unless given. The
+   * clipboard gives no sign of its own.
+   */
+  readonly onExported?: (outcome: ExportOutcome) => void;
   /** Called when a save fails: a HeroUI toast unless given. */
   readonly onError?: (error: unknown) => void;
   readonly theme?: Theme;
@@ -107,10 +128,15 @@ function Dialogs({
 function DataGridComponent(props: DataGridProps): ReactNode {
   const { table, fields, rows, onInsert, onUpdate, onDelete, theme = "light" } = props;
   const [ref, width] = useWidth<HTMLDivElement>();
-  const [hidden, setHidden] = useState<ReadonlySet<string>>(new Set());
+  const columns = useMemo(() => fields.map((field) => field.name), [fields]);
+  const [hidden, setHidden] = useHiddenColumns(columns, props);
   const [selected, setSelected] = useState<ReadonlySet<string>>(new Set());
   const rowKey = useMemo(() => rowKeyOf(fields), [fields]);
   const shown = useMemo(() => fields.filter((field) => !hidden.has(field.name)), [fields, hidden]);
+  const shownColumns = useMemo(() => shown.map((field) => field.name), [shown]);
+  const onExported = props.onExported ?? toastOutcome;
+  // What is on screen is what is taken: the rows of this page, the columns not folded away.
+  const onExport = useExport(shownColumns, rows, props.fileName ?? "table", onExported);
   const handlers = useMemo(
     () => ({ onInsert, onUpdate, onDelete, onError: props.onError ?? toastError }),
     [onInsert, onUpdate, onDelete, props.onError],
@@ -119,6 +145,33 @@ function DataGridComponent(props: DataGridProps): ReactNode {
     setSelected(new Set());
   });
   const editable = onInsert !== undefined || onUpdate !== undefined || onDelete !== undefined;
+  // The text an edit would start from, so what is copied is what would be typed over.
+  const copyCell = (row: DataRow, field: DataField) => {
+    async function run() {
+      try {
+        await writeClipboard(editableText(row[field.name] ?? null));
+        onExported({ what: field.name, ok: true });
+      } catch {
+        onExported({ what: field.name, ok: false });
+      }
+    }
+    void run();
+  };
+  const cellOf = (place: CellPlace) => {
+    const row = rows.find((candidate) => rowId(candidate, rowKey) === place.id);
+    const field = fields.find((candidate) => candidate.name === place.field);
+    return row === undefined || field === undefined ? null : { row, field };
+  };
+  const onKeyDown = useGridKeys(ref, {
+    onEditCell: (place) => {
+      const cell = cellOf(place);
+      if (cell !== null && onUpdate !== undefined) editing.startCell(cell.row, cell.field);
+    },
+    onCopyCell: (place) => {
+      const cell = cellOf(place);
+      if (cell !== null) copyCell(cell.row, cell.field);
+    },
+  });
   const cards =
     props.view === "cards" || (props.view !== "grid" && width !== null && width < NARROW_WIDTH);
   const empty = (
@@ -133,6 +186,7 @@ function DataGridComponent(props: DataGridProps): ReactNode {
       ref={ref}
       className={`@container flex size-full min-h-0 flex-col bg-(--erk-canvas) font-(family-name:--erk-font-sans) text-(--erk-ink) ${props.className ?? ""}`.trimEnd()}
       style={themeVariables(resolvePalette(theme, props.palette ?? NO_PALETTE))}
+      onKeyDownCapture={onKeyDown}
     >
       <DataToolbar
         search={props.search}
@@ -140,9 +194,10 @@ function DataGridComponent(props: DataGridProps): ReactNode {
           setSelected(new Set());
           props.onSearchChange(search);
         }}
-        columns={fields.map((field) => field.name)}
+        columns={columns}
         hidden={hidden}
         onHiddenChange={setHidden}
+        onExport={onExport}
         editable={editable}
         selectedCount={selected.size}
         onAdd={() => {
@@ -179,6 +234,7 @@ function DataGridComponent(props: DataGridProps): ReactNode {
             onEditChange={editing.changeCell}
             onEditCommit={editing.commitCell}
             onEditCancel={editing.cancelCell}
+            onCopy={copyCell}
             query={props.search}
             editable={onUpdate !== undefined}
             empty={empty}
@@ -202,7 +258,9 @@ function DataGridComponent(props: DataGridProps): ReactNode {
 
 /**
  * A table's rows, one page at a time, to read and to change: a cell edited in place, a row added
- * or edited in a form, the picked rows deleted after a confirmation that names them. The host
+ * or edited in a form, the picked rows deleted after a confirmation that names them; a cell or
+ * the page copied, the page downloaded. `/` goes to the search, Enter on a cell edits it, ⌘C /
+ * Ctrl+C copies it. The host
  * fetches the page and runs the search, the inserts, the updates and the deletes; this decides
  * what to send (nothing it can see is wrong, nothing that did not change). On a narrow table (a
  * phone) the rows are cards that fold shut, edited in the form. Fills its parent; give it a height.

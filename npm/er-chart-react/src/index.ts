@@ -22,7 +22,9 @@ export { SchemaCanvas } from "./schema-canvas.js";
 export type { SchemaCanvasProps } from "./schema-canvas.js";
 export type * from "./types.js";
 // The schema a canvas is handed, the layout it starts from, and the colours it is drawn in.
-export { autoLayout, fieldTypeLabel, positionsFor } from "./core.js";
+export { autoLayout, positionsFor } from "./core.js";
+// Also at `er-chart-react/labels`, which does not load the engine.
+export { fieldDetail, fieldTypeLabel } from "./labels.js";
 export type * from "./schema.js";
 export { PALETTES } from "./theme/index.js";
 export type { Theme } from "./theme/index.js";

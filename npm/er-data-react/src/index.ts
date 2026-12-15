@@ -20,7 +20,10 @@ export { ResultCards } from "./components/result-cards.js";
 export { ResultGrid } from "./components/result-grid.js";
 export type { ResultGridProps } from "./components/result-grid.js";
 export { ResultToolbar } from "./components/result-toolbar.js";
-export type { ResultExport, ResultToolbarProps } from "./components/result-toolbar.js";
+export type { ResultToolbarProps } from "./components/result-toolbar.js";
+export { ExportMenu } from "./components/export-menu.js";
+export type { ResultExport } from "./components/export-menu.js";
+export type { ExportOutcome } from "./hooks/use-export.js";
 export {
   compareCells,
   displayCell,

@@ -5,6 +5,7 @@ import type { DataField } from "../types.js";
 import { CellInput } from "./cell-input.js";
 import { DataCards } from "./data-cards.js";
 import { DataGridView } from "./data-grid-view.js";
+import { DataToolbar } from "./data-toolbar.js";
 
 const ID: DataField = {
   name: "id",
@@ -53,7 +54,10 @@ describe("CellInput", () => {
 });
 
 describe("DataGridView", () => {
-  function grid(editing: { id: string; field: string; text: string; error: string | null } | null) {
+  function grid(
+    editing: { id: string; field: string; text: string; error: string | null } | null,
+    copy = false,
+  ) {
     return renderToStaticMarkup(
       <DataGridView
         fields={FIELDS}
@@ -66,6 +70,7 @@ describe("DataGridView", () => {
         onEditChange={noop}
         onEditCommit={noop}
         onEditCancel={noop}
+        onCopy={copy ? noop : undefined}
         query=""
         editable
         empty={<p>none</p>}
@@ -87,6 +92,48 @@ describe("DataGridView", () => {
       html.includes('value="bobby@example.com"'),
       (html.match(/aria-label="Edit /gu) ?? []).length,
     ]).toStrictEqual([true, 5]);
+  });
+
+  test("offers to copy every cell when told how, beside the pencil", () => {
+    expect(
+      [grid(null), grid(null, true)].map(
+        (html) => (html.match(/aria-label="Copy /gu) ?? []).length,
+      ),
+    ).toStrictEqual([0, 6]);
+  });
+
+  test("marks each cell with its row and its column, for the keys to find it", () => {
+    expect(grid(null)).toContain('data-erk-row="{&quot;id&quot;:2}" data-erk-field="email"');
+  });
+});
+
+describe("DataToolbar", () => {
+  function toolbar(onExport: (() => void) | undefined) {
+    return renderToStaticMarkup(
+      <DataToolbar
+        search=""
+        onSearchChange={noop}
+        columns={["id", "email"]}
+        hidden={new Set()}
+        onHiddenChange={noop}
+        onExport={onExport}
+        editable={false}
+        selectedCount={0}
+        onAdd={noop}
+        onDeleteSelected={noop}
+        isLoading={false}
+      />,
+    );
+  }
+
+  test("offers to take the page away when told how", () => {
+    expect(
+      [toolbar(undefined), toolbar(noop)].map((html) => html.includes(">Copy<")),
+    ).toStrictEqual([false, true]);
+  });
+
+  test("has a search box the / key can find", () => {
+    expect(toolbar(undefined)).toContain('type="search"');
   });
 });
 

@@ -3,6 +3,8 @@ import type { ReactNode } from "react";
 import { LuPlus, LuTrash2 } from "react-icons/lu";
 
 import { ColumnsPicker } from "./columns-picker.js";
+import { ExportMenu } from "./export-menu.js";
+import type { ResultExport } from "./export-menu.js";
 
 export type DataToolbarProps = {
   /** The search the table is narrowed by; the host runs it, over every row rather than the page. */
@@ -11,6 +13,8 @@ export type DataToolbarProps = {
   readonly columns: readonly string[];
   readonly hidden: ReadonlySet<string>;
   readonly onHiddenChange: (hidden: ReadonlySet<string>) => void;
+  /** Takes the rows of the page away, copied or downloaded; no menu for it unless given. */
+  readonly onExport?: ((what: ResultExport) => void) | undefined;
   readonly editable: boolean;
   readonly selectedCount: number;
   readonly onAdd: () => void;
@@ -19,8 +23,8 @@ export type DataToolbarProps = {
 };
 
 /**
- * Over a table being edited: the search, the columns to show, adding a row and deleting the picked
- * ones. Pure. Wraps onto two lines on a narrow table, the buttons down to their icons.
+ * Over a table being edited: the search, the columns to show, the ways to take the page away,
+ * adding a row and deleting the picked ones. Pure. Wraps onto two lines on a narrow table, the buttons down to their icons.
  */
 export function DataToolbar(props: DataToolbarProps): ReactNode {
   return (
@@ -48,6 +52,7 @@ export function DataToolbar(props: DataToolbarProps): ReactNode {
           hidden={props.hidden}
           onHiddenChange={props.onHiddenChange}
         />
+        {props.onExport === undefined ? null : <ExportMenu onExport={props.onExport} />}
         {props.editable && props.selectedCount > 0 ? (
           <Button variant="danger-soft" onPress={props.onDeleteSelected}>
             <LuTrash2 size={15} aria-hidden="true" />
