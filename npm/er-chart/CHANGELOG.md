@@ -1,5 +1,11 @@
 # er-chart
 
+## 0.2.0
+
+### Minor Changes
+
+- [#9](https://github.com/nakita628/er-kit/pull/9) [`d8803b0`](https://github.com/nakita628/er-kit/commit/d8803b013eca570ede5a1e0c6ac80f2afdbeee8b) Thanks [@nakita628](https://github.com/nakita628)! - Draw the wires as curves by default. `wireStyle: "orthogonal"` keeps them along the grid, as they were drawn before.
+
 ## 0.1.1
 
 ### Patch Changes

@@ -1,5 +1,12 @@
 # er-studio-react
 
+## 0.1.2
+
+### Patch Changes
+
+- Updated dependencies [[`d8803b0`](https://github.com/nakita628/er-kit/commit/d8803b013eca570ede5a1e0c6ac80f2afdbeee8b)]:
+  - er-chart-react@0.2.0
+
 ## 0.1.1
 
 ### Patch Changes
