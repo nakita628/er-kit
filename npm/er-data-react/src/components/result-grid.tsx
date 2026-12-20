@@ -1,10 +1,11 @@
-import { MarkedText } from "../ui/index.js";
 import { Table } from "@heroui/react";
 import type { ReactNode } from "react";
 import type { SortDescriptor } from "react-aria-components";
 
-import { displayCell } from "../lib/rows.js";
-import type { DataRow, RowSort } from "../lib/rows.js";
+import { MarkedText } from "@/components/ui/marked-text.js";
+import type { DataRow } from "@/types.js";
+import { displayCell } from "@/utils/cell-text.js";
+import type { RowSort } from "@/utils/sort-rows.js";
 
 export type ResultGridProps = {
   readonly columns: readonly string[];

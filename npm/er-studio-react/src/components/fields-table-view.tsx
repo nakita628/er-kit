@@ -1,13 +1,12 @@
 import { fieldTypeLabel } from "er-chart-react/labels";
-import { MarkedText } from "../ui/index.js";
 import { Chip, Table } from "@heroui/react";
 import type { ReactNode, Ref } from "react";
 
-import { CODE } from "../lib/classes.js";
-import { filterFields } from "../lib/fields.js";
-import type { StudioField } from "../lib/fields.js";
-import type { LinkRenderer } from "../lib/routes.js";
-import { FieldMark } from "./field-mark.js";
+import { FieldMark } from "@/components/ui/field-mark.js";
+import { MarkedText } from "@/components/ui/marked-text.js";
+import type { LinkRenderer, StudioField } from "@/types.js";
+import { CODE } from "@/utils/classes.js";
+import { filterFields } from "@/utils/filter-fields.js";
 
 const COLUMN =
   "sticky top-0 z-10 border-b border-(--erk-line) px-3 py-2 text-[12.5px] font-semibold whitespace-nowrap text-(--erk-muted)";

@@ -7,7 +7,7 @@ package(default_visibility = ["//visibility:public"])
 npm_link_all_packages(name = "node_modules")
 
 # The package as the workspace links it: its sources, which `exports` points at until it is
-# published.
+# published, and the tsconfig.json that says what `@/` is in them (`paths`).
 js_library(
     name = "pkg",
     srcs = glob(
@@ -20,7 +20,10 @@ js_library(
             "src/**/*.test.ts",
             "src/**/*.test.tsx",
         ],
-    ) + ["package.json"],
+    ) + [
+        "package.json",
+        "tsconfig.json",
+    ],
 )
 
 # The views and their tests under vitest.

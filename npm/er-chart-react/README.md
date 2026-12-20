@@ -31,7 +31,7 @@ import { SchemaCanvas } from "er-chart-react";
   and what a generator writes with er-chart agree. In a browser er-chart is its WebAssembly build;
   it loads with a top-level `await`, so the bundle has to target ES2022 or later.
 - Pure components: everything but `SchemaCanvas` (cards, edges, toolbar, icons) renders from its
-  props alone. State is kept in `SchemaCanvas` and `src/hooks/`.
+  props alone. State is kept in `SchemaCanvas` and the hooks under `src/features/`.
 - `toolbar={(actions) => <MyToolbar {...actions} />}` replaces the default toolbar (PNG, SVG, Auto
   layout); `toolbar={null}` hides it.
 - `positions` is read when the schema's structure changes. To load the layout of another schema,
@@ -74,15 +74,28 @@ same way.
 ## Layout of the source
 
 ```
-src/core.ts        er-chart as the canvas reads it, with what is asked per model kept
-src/labels.ts      a field's type label and detail line, without er-chart
-src/schema.ts      the shapes a canvas is handed
-src/lib            pure functions: the graph, the geometry, the class names
-src/components     pure components
-src/hooks          state, effects and React Flow's store
-src/browser        the DOM: drawing a PNG
-src/theme, src/ui  the palettes and the small parts the views share (internal)
+src/schema.ts                 the shapes a canvas is handed
+src/types.ts                  the schema as the canvas draws it, React Flow's nodes and edges
+src/components/ui             pure components with one job each: a card's header, an edge, a toolbar
+src/components                pure components put together from those: a model's card, the list
+src/features/schema-canvas    `SchemaCanvas`: which of its two views is shown
+src/features/diagram          React Flow's canvas: its cards, its wires as measured, the fit and focus
+src/features/export           the diagram as an SVG or a PNG file, and the download
+src/features/responsive       the hook that measures a view's width
+src/utils                     logic, one job a file: the graph React Flow draws, where its wires run,
+                              a field's labels, what a card of the list says, the class names
+src/utils/theme               the palettes, as CSS custom properties
 ```
+
+The dependencies run one way: `features` → `components` → `components/ui`, and each of them →
+`utils`. A component and a util are pure: no state, no effect, nothing asked of the browser. A
+feature keeps those, and hands what they come to on as props and arguments. `vp lint` holds a file
+to the part it is in (`vite.config.ts`).
+
+Another folder is imported by its alias, `@/utils/…` (`paths` in `tsconfig.json`), and only a file's
+own folder by `./`. `pnpm build` writes each alias out as a relative path in `dist`, and a package
+that depends on this one reads its types from there: `pnpm build:react` at the root builds them,
+and `pnpm lint` runs it first.
 
 [React Flow]: https://reactflow.dev
 [er-chart]: ../er-chart

@@ -1,12 +1,12 @@
-import { MarkedText } from "../ui/index.js";
 import { Checkbox, Table } from "@heroui/react";
 import type { ReactNode } from "react";
 import { LuCopy, LuPencil } from "react-icons/lu";
 
-import { displayCell, keyLabel, rowId } from "../lib/rows.js";
-import type { DataRow } from "../lib/rows.js";
-import type { DataField } from "../types.js";
-import { CellInput } from "./cell-input.js";
+import { CellInput } from "@/components/ui/cell-input.js";
+import { MarkedText } from "@/components/ui/marked-text.js";
+import type { DataField, DataRow } from "@/types.js";
+import { displayCell } from "@/utils/cell-text.js";
+import { keyLabel, rowId } from "@/utils/row-key.js";
 
 /** The attributes a cell's content carries, for the grid's keys to find the cell the focus is in. */
 function cellMarks(id: string, field: string): Readonly<Record<string, string>> {

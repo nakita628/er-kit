@@ -23,3 +23,13 @@ export type DataField = {
 
 /** The texts of a row being typed in, by column. */
 export type Draft = Readonly<Record<string, string>>;
+
+// Rows of a table, as the data views show them. What is done with them (a cell's text, a row's
+// identity, CSV / TSV / JSON, filtering and ordering) is in utils/, one job a file: taken from the
+// Studios of hekireki, djangoer and drizzler, which wrote the same functions three times.
+
+/** A cell as the database sends it over JSON. */
+export type CellValue = string | number | boolean | null;
+
+/** A row: its cells, by column name. */
+export type DataRow = Readonly<Record<string, CellValue>>;

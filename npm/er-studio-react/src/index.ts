@@ -2,50 +2,62 @@
 // CSS v4 and HeroUI. The host's stylesheet adds `@import 'er-studio-react/tailwind.css';` after
 // Tailwind and HeroUI's own. The shells (SplitPane, CopyButton, the schema's error line) keep the
 // state; every component under them is pure, and every helper they read is exported.
-export { CommandPalette } from "./command-palette.js";
-export { CodeBlock } from "./components/code-block.js";
-export { CommandPaletteView } from "./components/command-palette-view.js";
-export type { PaletteEntry } from "./components/command-palette-view.js";
-export { DetailsPanel } from "./components/details-panel.js";
-export { Models as DocsModels } from "./components/docs/models.js";
-export { Toc as DocsToc } from "./components/docs/toc.js";
-export { TypeLink } from "./components/docs/type-link.js";
-export { Types as DocsTypes } from "./components/docs/types.js";
-export { DiagnosticsList } from "./components/diagnostics-list.js";
-export type { ListedDiagnostic } from "./components/diagnostics-list.js";
-export { EnumView } from "./components/enum-view.js";
-export { ErrorBand, ErrorChip } from "./components/error-details.js";
-export { FieldMark } from "./components/field-mark.js";
-export { FieldsTableView } from "./components/fields-table-view.js";
-export type { SchemaNames } from "./components/fields-table-view.js";
-export { IconCopyButton } from "./components/icon-copy-button.js";
-export { ModeSwitch } from "./components/mode-switch.js";
-export { PaletteButton } from "./components/palette-button.js";
-export { schemaEntries } from "./components/schema-entries.js";
-export type { EntryLabels, PaletteSchema, SchemaRoutes } from "./components/schema-entries.js";
-export { ResultPane } from "./components/result-pane.js";
-export type { ResultTab } from "./components/result-pane.js";
-export { ShellLayout } from "./components/shell-layout.js";
-export { SidebarFrame } from "./components/sidebar-frame.js";
-export type { NavItem, StatusLine } from "./components/sidebar-frame.js";
-export { SplitLayout } from "./components/split-layout.js";
-export { StatementsList } from "./components/statements-list.js";
-export type { CopyRenderer } from "./components/statements-list.js";
-export { applyTheme, prefersDark } from "./browser/document.js";
-export { loadPositions, loadString, savePositions, saveString } from "./browser/storage.js";
-export type { Positions } from "./browser/storage.js";
-export { CopyButton } from "./copy-button.js";
-export { copyText } from "./copy-text.js";
-export { DocsView } from "./docs-view.js";
-export { FieldsTable } from "./fields-table.js";
-export { useChord } from "./hooks/use-chord.js";
-export { useDebounced } from "./hooks/use-debounced.js";
-export { useSplit } from "./hooks/use-split.js";
-export type { Split } from "./hooks/use-split.js";
-export { useThemeChoice } from "./hooks/use-theme-choice.js";
-export { useWidth } from "./hooks/use-width.js";
-export { CODE, HEADING, PAGE_TITLE, PILL, TH } from "./lib/classes.js";
-export { fieldTypeAnchor, refLabel, typeRefAnchor, typeSectionId } from "./lib/docs.js";
+export { DetailsPanel } from "@/components/details-panel.js";
+export { Models as DocsModels } from "@/components/docs-models.js";
+export { Types as DocsTypes } from "@/components/docs-types.js";
+export { FieldsTableView } from "@/components/fields-table-view.js";
+export type { SchemaNames } from "@/components/fields-table-view.js";
+export { ResultPane } from "@/components/result-pane.js";
+export type { ResultTab } from "@/components/result-pane.js";
+export { StatementsList } from "@/components/statements-list.js";
+export type { CopyRenderer } from "@/components/statements-list.js";
+export { CodeBlock } from "@/components/ui/code-block.js";
+export { CommandPaletteView } from "@/components/ui/command-palette-view.js";
+export type { PaletteEntry } from "@/components/ui/command-palette-view.js";
+export { DiagnosticsList } from "@/components/ui/diagnostics-list.js";
+export type { ListedDiagnostic } from "@/components/ui/diagnostics-list.js";
+export { Toc as DocsToc } from "@/components/ui/docs-toc.js";
+export { EnumView } from "@/components/ui/enum-view.js";
+export { ErrorBand, ErrorChip } from "@/components/ui/error-details.js";
+export { FieldMark } from "@/components/ui/field-mark.js";
+export { IconCopyButton } from "@/components/ui/icon-copy-button.js";
+export { ModeSwitch } from "@/components/ui/mode-switch.js";
+export { PaletteButton } from "@/components/ui/palette-button.js";
+export { ShellLayout } from "@/components/ui/shell-layout.js";
+export { SidebarFrame } from "@/components/ui/sidebar-frame.js";
+export type { NavItem, StatusLine } from "@/components/ui/sidebar-frame.js";
+export { SplitLayout } from "@/components/ui/split-layout.js";
+export { TypeLink } from "@/components/ui/type-link.js";
+export { CopyButton } from "@/features/clipboard/copy-button.js";
+export { copyText } from "@/features/clipboard/copy-text.js";
+export { CommandPalette } from "@/features/command-palette/command-palette.js";
+export { schemaEntries } from "@/features/command-palette/schema-entries.js";
+export type {
+  EntryLabels,
+  PaletteSchema,
+  SchemaRoutes,
+} from "@/features/command-palette/schema-entries.js";
+export { useChord } from "@/features/command-palette/use-chord.js";
+export { DocsView } from "@/features/docs/docs-view.js";
+export { FieldsTable } from "@/features/fields/fields-table.js";
+export { useWidth } from "@/features/responsive/use-width.js";
+export { SchemaErrorBanner, SchemaErrorStatus } from "@/features/schema-error/schema-error.js";
+export { useDebounced } from "@/features/search/use-debounced.js";
+export { StudioShell } from "@/features/shell/studio-shell.js";
+export { SplitPane } from "@/features/split/split-pane.js";
+export { useSplit } from "@/features/split/use-split.js";
+export type { Split } from "@/features/split/use-split.js";
+export {
+  loadPositions,
+  loadString,
+  savePositions,
+  saveString,
+} from "@/features/storage/storage.js";
+export type { Positions } from "@/features/storage/storage.js";
+export { applyTheme, prefersDark } from "@/features/theme/document.js";
+export { useThemeChoice } from "@/features/theme/use-theme-choice.js";
+export { CODE, HEADING, PAGE_TITLE, PILL, TH } from "@/utils/classes.js";
+export { fieldTypeAnchor, refLabel, typeRefAnchor, typeSectionId } from "@/utils/docs.js";
 export type {
   Docs,
   DocsEnum,
@@ -56,20 +68,24 @@ export type {
   DocsTypeRef,
   SectionKind,
   TypeLocation,
-} from "./lib/docs.js";
-export { search, segments } from "./lib/fuzzy.js";
-export { CARDINALITY_LABELS, enumUses, filterFields, relationsOf } from "./lib/fields.js";
-export type { RelationView, StudioField } from "./lib/fields.js";
-export { highlight } from "./lib/highlight.js";
-export type { Token } from "./lib/highlight.js";
-export { errorCount, schemaProblems } from "./lib/problems.js";
+} from "@/utils/docs.js";
+export { enumUses } from "@/utils/enum-uses.js";
+export { filterFields } from "@/utils/filter-fields.js";
+export { search, segments } from "@/utils/fuzzy.js";
+export { highlight } from "@/utils/highlight.js";
+export type { Token } from "@/utils/highlight.js";
+export { errorCount, schemaProblems } from "@/utils/problems.js";
+export type { FileDiagnostic } from "@/utils/problems.js";
+export { CARDINALITY_LABELS, relationsOf } from "@/utils/relations.js";
+export type { RelationView } from "@/utils/relations.js";
 export {
   isUnder,
   SHELL_NARROW_WIDTH,
   sidebarShown,
   SPLIT_STACK_WIDTH,
   splitDirection,
-} from "./lib/responsive.js";
+} from "@/utils/responsive.js";
+export { tableOf } from "@/utils/result-table.js";
 export {
   placeholderOf,
   rowSummary,
@@ -77,16 +93,19 @@ export {
   shownStatements,
   sqlStatus,
   statementCount,
-  tableOf,
-  touchedHighlight,
-} from "./lib/run.js";
-export type { Dialect as RunDialect, RunResult, SentStatement, SqlPreview } from "./lib/run.js";
-export type { LinkProps, LinkRenderer, StudioTarget } from "./lib/routes.js";
-export type { FileDiagnostic } from "./lib/problems.js";
-export { clampRatio, parseRatio, ratioAfterKey, ratioAt, splitGrid } from "./lib/split.js";
-export type { Direction } from "./lib/split.js";
-export { isChord, shortcutLabel } from "./lib/shortcut.js";
-export { nextTheme, resolveTheme } from "./lib/theme-choice.js";
-export { SchemaErrorBanner, SchemaErrorStatus } from "./schema-error.js";
-export { SplitPane } from "./split-pane.js";
-export { StudioShell } from "./studio-shell.js";
+} from "@/utils/run-status.js";
+export { isChord, shortcutLabel } from "@/utils/shortcut.js";
+export { clampRatio, parseRatio, ratioAfterKey, ratioAt, splitGrid } from "@/utils/split.js";
+export type { Direction } from "@/utils/split.js";
+export { nextTheme, resolveTheme } from "@/utils/theme-choice.js";
+export { touchedHighlight } from "@/utils/touched-highlight.js";
+export type {
+  LinkProps,
+  LinkRenderer,
+  Dialect as RunDialect,
+  RunResult,
+  SentStatement,
+  SqlPreview,
+  StudioField,
+  StudioTarget,
+} from "./types.js";

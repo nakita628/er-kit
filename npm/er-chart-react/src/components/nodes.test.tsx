@@ -1,11 +1,12 @@
-import type { SchemaEnum, SchemaField, SchemaModel } from "../core.js";
 import { ReactFlowProvider } from "@xyflow/react";
 import type { NodeProps } from "@xyflow/react";
 import type { ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, test } from "vite-plus/test";
 
-import type { EnumNodeType, ModelHighlight, ModelNodeType, OpenNode } from "../types.js";
+import type { SchemaEnum, SchemaField, SchemaModel } from "@/schema.js";
+import type { EnumNodeType, ModelHighlight, ModelNodeType, OpenNode } from "@/types.js";
+
 import { EnumNode } from "./enum-node.js";
 import { ModelNode } from "./model-node.js";
 

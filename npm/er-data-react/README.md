@@ -50,6 +50,35 @@ import { DataGrid, ResultTable } from "er-data-react";
   with `hiddenColumns` / `onHiddenColumnsChange`.
 - The pure parts and the row helpers are exported too.
 
+## Layout of the source
+
+```
+src/types.ts                  what the views are told of a table's columns, and a row's values
+src/components/ui             pure components with one job each: a cell's input, a menu, the pager
+src/components                pure components put together from those: the grid, the cards, the form
+src/features/data-grid        `DataGrid`, and the keys it is driven with
+src/features/result-table     `ResultTable`
+src/features/editing          the edits under way, and the run they are sent in
+src/features/columns          the columns folded away, as the browser remembers them
+src/features/export           the rows as a file or on the clipboard
+src/features/responsive       the hook that measures a view's width
+src/features/clipboard        writing to the clipboard
+src/features/storage          what a view remembers in the browser
+src/utils                     logic, one job a file: a cell's text, a row's key, sorting, filtering,
+                              CSV / TSV / JSON, what an edit comes to, paging, where a search matched
+src/utils/theme               the palettes, as CSS custom properties
+```
+
+The dependencies run one way: `features` → `components` → `components/ui`, and each of them →
+`utils`. A component and a util are pure: no state, no effect, nothing asked of the browser. A
+feature keeps those, and hands what they come to on as props and arguments. `vp lint` holds a file
+to the part it is in (`vite.config.ts`).
+
+Another folder is imported by its alias, `@/utils/…` (`paths` in `tsconfig.json`), and only a file's
+own folder by `./`. `pnpm build` writes each alias out as a relative path in `dist`, and a package
+that depends on this one reads its types from there: `pnpm build:react` at the root builds them,
+and `pnpm lint` runs it first.
+
 ## License
 
 Distributed under the MIT License. See [LICENSE](https://github.com/nakita628/er-kit/blob/main/npm/er-data-react/LICENSE) for more information.
