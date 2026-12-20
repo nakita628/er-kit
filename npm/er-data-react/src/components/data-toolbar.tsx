@@ -2,9 +2,9 @@ import { Button, SearchField } from "@heroui/react";
 import type { ReactNode } from "react";
 import { LuPlus, LuTrash2 } from "react-icons/lu";
 
-import { ColumnsPicker } from "./columns-picker.js";
-import { ExportMenu } from "./export-menu.js";
-import type { ResultExport } from "./export-menu.js";
+import { ColumnsPicker } from "./ui/columns-picker.js";
+import { ExportMenu } from "./ui/export-menu.js";
+import type { ResultExport } from "./ui/export-menu.js";
 
 export type DataToolbarProps = {
   /** The search the table is narrowed by; the host runs it, over every row rather than the page. */

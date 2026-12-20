@@ -2,10 +2,10 @@ import { Button } from "@heroui/react";
 import type { ReactNode } from "react";
 import { LuTerminal } from "react-icons/lu";
 
-import { CODE, PILL } from "../lib/classes.js";
-import { placeholderOf, plural } from "../lib/run.js";
-import type { Dialect, SentStatement } from "../lib/run.js";
-import { CodeBlock } from "./code-block.js";
+import { placeholderOf, plural } from "../features/run/run.js";
+import type { Dialect, SentStatement } from "../features/run/run.js";
+import { CODE, PILL } from "../features/styles/classes.js";
+import { CodeBlock } from "./ui/code-block.js";
 
 /** Draws a copy button for a text (`CopyButton`), or nothing. */
 export type CopyRenderer = (text: string, what: string) => ReactNode;

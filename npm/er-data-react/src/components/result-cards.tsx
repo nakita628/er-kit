@@ -1,9 +1,9 @@
-import { MarkedText } from "../ui/index.js";
 import type { ReactNode } from "react";
 import { LuChevronDown } from "react-icons/lu";
 
-import { displayCell } from "../lib/rows.js";
-import type { DataRow } from "../lib/rows.js";
+import { displayCell } from "../features/rows/rows.js";
+import type { DataRow } from "../features/rows/rows.js";
+import { MarkedText } from "./ui/marked-text.js";
 
 /** How many columns a closed card reads out: enough to tell one row from the next. */
 const SUMMARY_COLUMNS = 2;

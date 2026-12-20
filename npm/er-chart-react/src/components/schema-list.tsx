@@ -1,11 +1,3 @@
-import {
-  diagramConstraints,
-  diagramFields,
-  fieldDetail,
-  fieldTypeLabel,
-  uniqueColumns,
-} from "../core.js";
-import type { SchemaEnum, SchemaField, SchemaModel } from "../core.js";
 import type { ReactNode } from "react";
 import {
   LuArrowLeft,
@@ -16,11 +8,19 @@ import {
   LuRepeat,
 } from "react-icons/lu";
 
-import { constraintBadge, fieldTypeClass, UNIQUE_BADGE } from "../lib/card-classes.js";
-import { cardAnchor, relationsOf } from "../lib/list.js";
-import type { ListRelation } from "../lib/list.js";
+import {
+  diagramConstraints,
+  diagramFields,
+  fieldDetail,
+  fieldTypeLabel,
+  uniqueColumns,
+} from "../features/engine/engine.js";
+import { cardAnchor, relationsOf } from "../features/list/list.js";
+import type { ListRelation } from "../features/list/list.js";
+import { constraintBadge, fieldTypeClass, UNIQUE_BADGE } from "../features/styles/card-classes.js";
+import type { SchemaEnum, SchemaField, SchemaModel } from "../schema.js";
 import type { CanvasSchema, OpenNode } from "../types.js";
-import { FieldIcon } from "./field-icon.js";
+import { FieldIcon } from "./ui/field-icon.js";
 
 export type SchemaListProps = {
   readonly schema: CanvasSchema;

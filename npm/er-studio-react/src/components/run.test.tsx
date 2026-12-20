@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, test } from "vite-plus/test";
 
-import type { SqlPreview } from "../lib/run.js";
+import type { SqlPreview } from "../features/run/run.js";
 import { ResultPane } from "./result-pane.js";
 import { StatementsList } from "./statements-list.js";
 

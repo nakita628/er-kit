@@ -1,15 +1,15 @@
-import { MODEL_HANDLE } from "../core.js";
 import { Handle, Position } from "@xyflow/react";
 import type { NodeProps } from "@xyflow/react";
 import { memo } from "react";
 import type { NamedExoticComponent, ReactNode } from "react";
 
-import { CARD, cardClass, HANDLE } from "../lib/card-classes.js";
-import { targetHandle } from "../lib/graph.js";
-import { ENUM_CARD_WIDTH, ROW_HEIGHT } from "../lib/sizes.js";
+import { targetHandle } from "../features/diagram/graph.js";
+import { MODEL_HANDLE } from "../features/engine/engine.js";
+import { CARD, cardClass, HANDLE } from "../features/styles/card-classes.js";
+import { ENUM_CARD_WIDTH, ROW_HEIGHT } from "../features/styles/sizes.js";
 import type { EnumNodeType } from "../types.js";
-import { CardHeader } from "./card-header.js";
-import { OpenNodeButton } from "./open-node-button.js";
+import { CardHeader } from "./ui/card-header.js";
+import { OpenNodeButton } from "./ui/open-node-button.js";
 
 function EnumNodeComponent({ data, selected }: NodeProps<EnumNodeType>): ReactNode {
   const { value, onOpen } = data;

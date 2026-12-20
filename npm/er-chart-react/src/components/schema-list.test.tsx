@@ -1,10 +1,10 @@
-import type { SchemaField } from "../core.js";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, test } from "vite-plus/test";
 
+import type { SchemaField } from "../schema.js";
 import type { CanvasSchema } from "../types.js";
 import { SchemaList } from "./schema-list.js";
-import { ViewSwitch } from "./view-switch.js";
+import { ViewSwitch } from "./ui/view-switch.js";
 
 function field(name: string, extra: Partial<SchemaField> = {}): SchemaField {
   return {

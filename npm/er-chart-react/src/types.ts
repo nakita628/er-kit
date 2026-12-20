@@ -3,6 +3,8 @@
 //
 // Everything a card or an edge draws travels in its `data`, the open callback and the routed wire
 // included, so the components are pure: what they render is a function of their props alone.
+import type { Edge, Node } from "@xyflow/react";
+
 import type {
   Box,
   Point,
@@ -13,8 +15,7 @@ import type {
   SchemaModel,
   SchemaRelation,
   WireStyle,
-} from "./core.js";
-import type { Edge, Node } from "@xyflow/react";
+} from "./schema.js";
 
 /** A relation as the canvas holds it: the drawing's own, and the id React Flow keys its edge by. */
 export type CanvasRelation = SchemaRelation & { readonly id: string };

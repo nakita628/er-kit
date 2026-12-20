@@ -1,16 +1,16 @@
+import { Handle, Position } from "@xyflow/react";
+import type { NodeProps } from "@xyflow/react";
+import { memo } from "react";
+import type { NamedExoticComponent, ReactNode } from "react";
+
+import { loopTargetHandle, sourceHandle, targetHandle } from "../features/diagram/graph.js";
 import {
   diagramConstraints,
   fieldDetail,
   fieldTypeLabel,
   MODEL_HANDLE,
   uniqueColumns,
-} from "../core.js";
-import type { DiagramIndex, SchemaField } from "../core.js";
-import { Handle, Position } from "@xyflow/react";
-import type { NodeProps } from "@xyflow/react";
-import { memo } from "react";
-import type { NamedExoticComponent, ReactNode } from "react";
-
+} from "../features/engine/engine.js";
 import {
   CARD,
   constraintBadge,
@@ -20,13 +20,13 @@ import {
   modelCardClass,
   ROW_HANDLE,
   UNIQUE_BADGE,
-} from "../lib/card-classes.js";
-import { loopTargetHandle, sourceHandle, targetHandle } from "../lib/graph.js";
-import { CONSTRAINT_HEIGHT, fieldRowClass, MODEL_CARD_WIDTH } from "../lib/sizes.js";
+} from "../features/styles/card-classes.js";
+import { CONSTRAINT_HEIGHT, fieldRowClass, MODEL_CARD_WIDTH } from "../features/styles/sizes.js";
+import type { DiagramIndex, SchemaField } from "../schema.js";
 import type { ModelNodeType } from "../types.js";
-import { CardHeader } from "./card-header.js";
-import { FieldIcon } from "./field-icon.js";
-import { OpenNodeButton } from "./open-node-button.js";
+import { CardHeader } from "./ui/card-header.js";
+import { FieldIcon } from "./ui/field-icon.js";
+import { OpenNodeButton } from "./ui/open-node-button.js";
 
 /** The handles a row hangs: a target on the left, a source and a loop target on the right. */
 function Handles({ id, className }: { readonly id: string; readonly className: string }) {

@@ -31,7 +31,7 @@ import { SchemaCanvas } from "er-chart-react";
   and what a generator writes with er-chart agree. In a browser er-chart is its WebAssembly build;
   it loads with a top-level `await`, so the bundle has to target ES2022 or later.
 - Pure components: everything but `SchemaCanvas` (cards, edges, toolbar, icons) renders from its
-  props alone. State is kept in `SchemaCanvas` and `src/hooks/`.
+  props alone. State is kept in `SchemaCanvas` and the hooks under `src/features/`.
 - `toolbar={(actions) => <MyToolbar {...actions} />}` replaces the default toolbar (PNG, SVG, Auto
   layout); `toolbar={null}` hides it.
 - `positions` is read when the schema's structure changes. To load the layout of another schema,
@@ -74,15 +74,23 @@ same way.
 ## Layout of the source
 
 ```
-src/core.ts        er-chart as the canvas reads it, with what is asked per model kept
-src/labels.ts      a field's type label and detail line, without er-chart
-src/schema.ts      the shapes a canvas is handed
-src/lib            pure functions: the graph, the geometry, the class names
-src/components     pure components
-src/hooks          state, effects and React Flow's store
-src/browser        the DOM: drawing a PNG
-src/theme, src/ui  the palettes and the small parts the views share (internal)
+src/schema.ts                 the shapes a canvas is handed
+src/types.ts                  the schema as the canvas draws it, React Flow's nodes and edges
+src/components/ui             pure components with one job each: a card's header, an edge, a toolbar
+src/components                pure components put together from those: a model's card, the list
+src/features/schema-canvas    `SchemaCanvas`, and which of its two views is shown
+src/features/diagram          React Flow's canvas: the graph, the wires' geometry, the fit and focus
+src/features/list             what a card of the list says of its relations
+src/features/engine           er-chart as the canvas reads it, with what is asked per model kept
+src/features/labels           a field's type label and detail line, without er-chart
+src/features/export           the diagram as an SVG or a PNG file, and the download
+src/features/theme            the palettes, as CSS custom properties
+src/features/responsive       the width a view turns narrow at, and the hook that measures it
+src/features/styles           the class names and measures a card and an edge are drawn with
 ```
+
+A feature holds its state, its effects and its pure functions, and uses the components. A
+component keeps no state: what it reads from a feature is a pure function or a type, never a hook.
 
 [React Flow]: https://reactflow.dev
 [er-chart]: ../er-chart

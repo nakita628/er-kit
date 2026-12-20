@@ -50,6 +50,29 @@ import { DataGrid, ResultTable } from "er-data-react";
   with `hiddenColumns` / `onHiddenColumnsChange`.
 - The pure parts and the row helpers are exported too.
 
+## Layout of the source
+
+```
+src/types.ts                  what the views are told of a table's columns
+src/components/ui             pure components with one job each: a cell's input, a menu, the pager
+src/components                pure components put together from those: the grid, the cards, the form
+src/features/data-grid        `DataGrid`, and the keys it is driven with
+src/features/result-table     `ResultTable`
+src/features/editing          what an edit comes to, and the edits under way
+src/features/columns          the columns folded away, and how they are remembered
+src/features/export           the rows as a file or on the clipboard
+src/features/rows             a cell's text, a row's identity, sorting, filtering, CSV / TSV / JSON
+src/features/paging           where a page of rows sits among all of them
+src/features/search           where a search matched a text
+src/features/theme            the palettes, as CSS custom properties
+src/features/responsive       the width a view turns narrow at, and the hook that measures it
+src/features/clipboard        writing to the clipboard
+src/features/storage          what a view remembers in the browser
+```
+
+A feature holds its state, its effects and its pure functions, and uses the components. A
+component keeps no state: what it reads from a feature is a pure function or a type, never a hook.
+
 ## License
 
 Distributed under the MIT License. See [LICENSE](https://github.com/nakita628/er-kit/blob/main/npm/er-data-react/LICENSE) for more information.
