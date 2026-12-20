@@ -8,19 +8,14 @@ import {
   LuRepeat,
 } from "react-icons/lu";
 
-import {
-  diagramConstraints,
-  diagramFields,
-  fieldDetail,
-  fieldTypeLabel,
-  uniqueColumns,
-} from "../features/engine/engine.js";
-import { cardAnchor, relationsOf } from "../features/list/list.js";
-import type { ListRelation } from "../features/list/list.js";
-import { constraintBadge, fieldTypeClass, UNIQUE_BADGE } from "../features/styles/card-classes.js";
-import type { SchemaEnum, SchemaField, SchemaModel } from "../schema.js";
-import type { CanvasSchema, OpenNode } from "../types.js";
-import { FieldIcon } from "./ui/field-icon.js";
+import { FieldIcon } from "@/components/ui/field-icon.js";
+import type { SchemaEnum, SchemaField, SchemaModel } from "@/schema.js";
+import type { CanvasSchema, OpenNode } from "@/types.js";
+import { constraintBadge, fieldTypeClass, UNIQUE_BADGE } from "@/utils/card-classes.js";
+import { diagramConstraints, diagramFields, uniqueColumns } from "@/utils/engine.js";
+import { fieldDetail, fieldTypeLabel } from "@/utils/labels.js";
+import { cardAnchor, relationsOf } from "@/utils/list.js";
+import type { ListRelation } from "@/utils/list.js";
 
 export type SchemaListProps = {
   readonly schema: CanvasSchema;

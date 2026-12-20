@@ -3,8 +3,8 @@ import { StandardSQL } from "@codemirror/lang-sql";
 import type { Parser } from "@lezer/common";
 import type { ReactNode } from "react";
 
-import { highlight } from "../../features/highlight/highlight.js";
-import { CODE } from "../../features/styles/classes.js";
+import { CODE } from "@/utils/classes.js";
+import { highlight } from "@/utils/highlight.js";
 
 type Language = "typescript" | "sql";
 

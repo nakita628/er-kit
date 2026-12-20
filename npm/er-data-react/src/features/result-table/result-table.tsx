@@ -1,17 +1,19 @@
 import { memo, useMemo, useState } from "react";
 import type { NamedExoticComponent, ReactNode } from "react";
 
-import { ResultCards } from "../../components/result-cards.js";
-import { ResultGrid } from "../../components/result-grid.js";
-import { ResultToolbar } from "../../components/result-toolbar.js";
-import { toastOutcome, useExport } from "../export/use-export.js";
-import type { ExportOutcome } from "../export/use-export.js";
-import { NARROW_WIDTH } from "../responsive/breakpoints.js";
-import { useWidth } from "../responsive/use-width.js";
-import { filterRows, sortRows } from "../rows/rows.js";
-import type { DataRow, RowSort } from "../rows/rows.js";
-import { resolvePalette, themeVariables } from "../theme/index.js";
-import type { Palette, Theme } from "../theme/index.js";
+import { ResultCards } from "@/components/result-cards.js";
+import { ResultGrid } from "@/components/result-grid.js";
+import { ResultToolbar } from "@/components/result-toolbar.js";
+import { toastOutcome, useExport } from "@/features/export/use-export.js";
+import type { ExportOutcome } from "@/features/export/use-export.js";
+import { useWidth } from "@/features/responsive/use-width.js";
+import type { DataRow } from "@/types.js";
+import { NARROW_WIDTH } from "@/utils/breakpoints.js";
+import { filterRows } from "@/utils/filter-rows.js";
+import { sortRows } from "@/utils/sort-rows.js";
+import type { RowSort } from "@/utils/sort-rows.js";
+import { resolvePalette, themeVariables } from "@/utils/theme/index.js";
+import type { Palette, Theme } from "@/utils/theme/index.js";
 
 const NO_PALETTE: Partial<Palette> = {};
 

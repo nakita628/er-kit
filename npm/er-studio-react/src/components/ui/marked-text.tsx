@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { matchRuns } from "../../features/search/match.js";
+import { matchRuns } from "@/utils/match.js";
 
 /**
  * The text with what the search matched picked out. A row is twenty columns wide and the word that

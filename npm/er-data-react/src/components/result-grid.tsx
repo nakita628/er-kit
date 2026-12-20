@@ -2,9 +2,10 @@ import { Table } from "@heroui/react";
 import type { ReactNode } from "react";
 import type { SortDescriptor } from "react-aria-components";
 
-import { displayCell } from "../features/rows/rows.js";
-import type { DataRow, RowSort } from "../features/rows/rows.js";
-import { MarkedText } from "./ui/marked-text.js";
+import { MarkedText } from "@/components/ui/marked-text.js";
+import type { DataRow } from "@/types.js";
+import { displayCell } from "@/utils/cell-text.js";
+import type { RowSort } from "@/utils/sort-rows.js";
 
 export type ResultGridProps = {
   readonly columns: readonly string[];

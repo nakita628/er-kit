@@ -2,8 +2,8 @@ import type { SchemaEnum } from "er-chart-react";
 import { Table } from "@heroui/react";
 import type { ReactNode } from "react";
 
-import type { LinkRenderer } from "../../features/routes/routes.js";
-import { CODE, HEADING, PAGE_TITLE } from "../../features/styles/classes.js";
+import type { LinkRenderer } from "@/types.js";
+import { CODE, HEADING, PAGE_TITLE } from "@/utils/classes.js";
 
 const COLUMN =
   "sticky top-0 z-10 border-b border-(--erk-line) px-3 py-2 text-[12.5px] font-semibold whitespace-nowrap text-(--erk-muted)";

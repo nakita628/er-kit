@@ -1,9 +1,9 @@
 import { Button } from "@heroui/react";
 import type { ReactNode } from "react";
 
-import { errorCount, schemaProblems } from "../../features/schema-error/problems.js";
-import type { FileDiagnostic } from "../../features/schema-error/problems.js";
-import { CODE } from "../../features/styles/classes.js";
+import { CODE } from "@/utils/classes.js";
+import { errorCount, schemaProblems } from "@/utils/problems.js";
+import type { FileDiagnostic } from "@/utils/problems.js";
 
 type Props = {
   readonly error: string;

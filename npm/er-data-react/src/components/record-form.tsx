@@ -2,8 +2,8 @@ import { Button, Modal } from "@heroui/react";
 import type { ReactNode } from "react";
 import { LuKey } from "react-icons/lu";
 
-import type { DataField, Draft } from "../types.js";
-import { CellInput } from "./ui/cell-input.js";
+import { CellInput } from "@/components/ui/cell-input.js";
+import type { DataField, Draft } from "@/types.js";
 
 export type RecordFormProps = {
   readonly isOpen: boolean;

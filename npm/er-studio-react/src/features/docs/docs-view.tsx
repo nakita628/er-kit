@@ -1,10 +1,10 @@
 import { useEffect } from "react";
 import type { ReactNode } from "react";
 
-import { Models } from "../../components/docs-models.js";
-import { Types } from "../../components/docs-types.js";
-import { Toc } from "../../components/ui/docs-toc.js";
-import type { Docs } from "./docs.js";
+import { Models } from "@/components/docs-models.js";
+import { Types } from "@/components/docs-types.js";
+import { Toc } from "@/components/ui/docs-toc.js";
+import type { Docs } from "@/utils/docs.js";
 
 /**
  * The generated documentation: a table of contents, the models with their client operations, then

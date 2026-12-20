@@ -2,10 +2,10 @@ import { Chip } from "@heroui/react";
 import { Fragment } from "react";
 import type { ReactNode } from "react";
 
-import type { Docs, DocsEnum, DocsType } from "../features/docs/docs.js";
-import { refLabel, typeRefAnchor, typeSectionId } from "../features/docs/docs.js";
-import { PAGE_TITLE, TH } from "../features/styles/classes.js";
-import { TypeLink } from "./ui/type-link.js";
+import { TypeLink } from "@/components/ui/type-link.js";
+import { PAGE_TITLE, TH } from "@/utils/classes.js";
+import type { Docs, DocsEnum, DocsType } from "@/utils/docs.js";
+import { refLabel, typeRefAnchor, typeSectionId } from "@/utils/docs.js";
 
 const CELL = "border-b border-(--erk-line) px-3.5 py-2.5 align-top text-[13px]";
 

@@ -1,7 +1,7 @@
 import { useNodesInitialized, useReactFlow, useStoreApi } from "@xyflow/react";
 import { useEffect, useState } from "react";
 
-import { settle } from "./settle.js";
+import { settle } from "@/utils/settle.js";
 
 /** A card to act on; a fresh object each time, so the effect that acts on it runs once per ask. */
 type Ask = { readonly id: string | null };

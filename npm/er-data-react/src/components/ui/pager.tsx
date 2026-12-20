@@ -2,7 +2,7 @@ import { Pagination } from "@heroui/react";
 import type { ReactNode } from "react";
 import { LuChevronsLeft, LuChevronsRight } from "react-icons/lu";
 
-import { pageOf } from "../../features/paging/paging.js";
+import { pageOf } from "@/utils/paging.js";
 
 /** Where a page of rows sits among all of them, and the way to the others. Pure. */
 export function Pager({

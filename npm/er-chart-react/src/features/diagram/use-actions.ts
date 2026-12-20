@@ -1,17 +1,11 @@
 import { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
 
-import type {
-  DiagramInput,
-  DiagramTheme,
-  LayoutPositions,
-  Palette,
-  WireStyle,
-} from "../../schema.js";
-import type { CanvasSchema, DiagramNodeType } from "../../types.js";
-import { autoLayout } from "../engine/engine.js";
-import { diagramPngBlob, diagramSvgBlob } from "../export/diagram-blob.js";
-import { downloadBlob } from "../export/download.js";
-import { diagramInput, moveNodes, positionsOf, samePositions } from "./graph.js";
+import { diagramPngBlob, diagramSvgBlob } from "@/features/export/diagram-blob.js";
+import { downloadBlob } from "@/features/export/download.js";
+import type { DiagramInput, DiagramTheme, LayoutPositions, Palette, WireStyle } from "@/schema.js";
+import type { CanvasSchema, DiagramNodeType } from "@/types.js";
+import { autoLayout } from "@/utils/engine.js";
+import { diagramInput, moveNodes, positionsOf, samePositions } from "@/utils/graph.js";
 
 /** What a toolbar can do with the canvas: the props `<DiagramToolbar>` takes, and `diagram()`. */
 export type SchemaCanvasActions = {

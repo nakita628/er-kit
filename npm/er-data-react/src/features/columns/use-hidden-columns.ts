@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 
-import { loadString, saveString } from "../storage/storage.js";
-import { formatHidden, hiddenOf, parseHidden } from "./columns.js";
+import { loadString, saveString } from "@/features/storage/storage.js";
+import { formatHidden, hiddenOf, parseHidden } from "@/utils/hidden-columns.js";
 
 export type HiddenColumnsOptions = {
   /** Remembers the choice in the browser under this key. */

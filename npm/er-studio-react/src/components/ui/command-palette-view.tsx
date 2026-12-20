@@ -2,7 +2,7 @@ import { Kbd, ListBox, Modal, SearchField } from "@heroui/react";
 import type { ReactNode } from "react";
 import { Autocomplete } from "react-aria-components";
 
-import { search, segments } from "../../features/command-palette/fuzzy.js";
+import { search, segments } from "@/utils/fuzzy.js";
 
 /** One place the palette can go: a page, a model, an enum, a field. */
 export type PaletteEntry = {
@@ -24,7 +24,7 @@ const SHOWN = 50;
 /**
  * The palette over the page: a box to type in and the entries that match, best first, the matched
  * letters picked out. Pure: what is typed, whether it is open and where each entry goes are the
- * caller's. The ranking is ours (features/command-palette/fuzzy.ts); the autocomplete carries the
+ * caller's. The ranking is ours (utils/fuzzy.ts); the autocomplete carries the
  * arrow keys from the box to the list and tells a screen reader which entry they are on.
  */
 export function CommandPaletteView({

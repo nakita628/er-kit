@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { PILL } from "../../features/styles/classes.js";
+import { PILL } from "@/utils/classes.js";
 
 /** Two or more ways to show the same thing, as pills: the one in use is marked. */
 export function ModeSwitch<Mode extends string>({

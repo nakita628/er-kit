@@ -3,13 +3,15 @@ import type { Theme } from "er-chart-react";
 import { Tabs } from "@heroui/react";
 import type { ReactNode } from "react";
 
-import { runStatus, shownStatements, sqlStatus, tableOf } from "../features/run/run.js";
-import type { Dialect, RunResult, SentStatement, SqlPreview } from "../features/run/run.js";
-import { CODE } from "../features/styles/classes.js";
+import { CodeBlock } from "@/components/ui/code-block.js";
+import { ModeSwitch } from "@/components/ui/mode-switch.js";
+import type { Dialect, RunResult, SentStatement, SqlPreview } from "@/types.js";
+import { CODE } from "@/utils/classes.js";
+import { tableOf } from "@/utils/result-table.js";
+import { runStatus, shownStatements, sqlStatus } from "@/utils/run-status.js";
+
 import { StatementsList } from "./statements-list.js";
 import type { CopyRenderer } from "./statements-list.js";
-import { CodeBlock } from "./ui/code-block.js";
-import { ModeSwitch } from "./ui/mode-switch.js";
 
 export type ResultTab = "result" | "sql";
 

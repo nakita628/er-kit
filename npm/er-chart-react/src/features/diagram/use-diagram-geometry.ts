@@ -2,7 +2,7 @@ import { useNodes, useStore } from "@xyflow/react";
 import type { Edge } from "@xyflow/react";
 import { useMemo, useState } from "react";
 
-import type { WireStyle } from "../../schema.js";
+import type { WireStyle } from "@/schema.js";
 import {
   EMPTY_GEOMETRY,
   geometryEdges,
@@ -12,8 +12,8 @@ import {
   routeGeometry,
   sameMeasure,
   stillGeometry,
-} from "./geometry.js";
-import type { DiagramGeometry } from "./geometry.js";
+} from "@/utils/geometry.js";
+import type { DiagramGeometry } from "@/utils/geometry.js";
 
 /**
  * The wires of the canvas, routed over what React Flow has measured (`geometry.ts` does the

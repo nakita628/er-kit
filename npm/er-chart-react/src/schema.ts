@@ -1,7 +1,7 @@
 // The shapes the canvas draws from. Each schema front end (Prisma, Django, Drizzle, ...) maps its
 // own model into these. They are er-chart's shapes with nothing left optional that a card reads, so
 // whatever fits here is something er-chart lays out and draws as it is.
-import type { Palette, Theme } from "./features/theme/index.js";
+import type { Palette, Theme } from "@/utils/theme/index.js";
 
 export type Point = { readonly x: number; readonly y: number };
 
@@ -23,7 +23,7 @@ export type LayoutPositions = Readonly<Record<string, Position>>;
 /** The theme a diagram is drawn in (one of the two palettes). */
 export type DiagramTheme = Theme;
 
-export type { Palette } from "./features/theme/index.js";
+export type { Palette } from "@/utils/theme/index.js";
 
 /** A block-level key or index of a model: a composite id, a unique constraint, an index. */
 export type DiagramIndex = {

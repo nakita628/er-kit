@@ -1,8 +1,8 @@
 import type { OutputColumn, StatementAnalysis, TableRef } from "er-sql";
 import type { ReactNode } from "react";
 
-import { HEADING, PILL, TD, TH } from "../../features/styles/classes.js";
-import { tsUnion } from "../../features/types/types.js";
+import { HEADING, PILL, TD, TH } from "@/utils/classes.js";
+import { tsUnion } from "@/utils/inferred-types.js";
 
 /** Where a table's name leads: the host's page for it, or nowhere (null). */
 export type OpenTable = ((table: string) => void) | null;

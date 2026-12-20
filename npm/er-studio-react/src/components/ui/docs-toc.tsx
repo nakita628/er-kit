@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 
-import type { Docs, DocsModel } from "../../features/docs/docs.js";
-import { typeSectionId } from "../../features/docs/docs.js";
-import { HEADING } from "../../features/styles/classes.js";
+import { HEADING } from "@/utils/classes.js";
+import type { Docs, DocsModel } from "@/utils/docs.js";
+import { typeSectionId } from "@/utils/docs.js";
 
 function TocList({
   items,

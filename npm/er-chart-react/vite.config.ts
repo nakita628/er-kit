@@ -1,7 +1,143 @@
 import { defineConfig } from "vite-plus";
 
+// How src is laid out, and what lint holds each part to:
+//
+//   components/ui/  pure components with one job each, which use no other component
+//   components/     pure components put together from those
+//   features/       one folder a feature: its state, its effects, what it asks the browser
+//   utils/          logic, one job a file: pure functions and the shapes they work on
+//   types.ts        the shapes more than one of them shares
+//
+// A dependency runs one way: features -> components -> components/ui, and each of them -> utils.
+// An override's `no-restricted-imports` replaces the one before it whole, so every override
+// below lists all that it forbids.
+
+// Why: a file is named by where it is, not by where its importer sits. It moves without its
+//      imports breaking, and no relative path walks round the rules below.
+// No:  import { x } from "../../utils/x.js";    import { X } from "./ui/x.js";
+// Yes: import { x } from "@/utils/x.js";        import { X } from "@/components/ui/x.js";
+//      import { y } from "./y.js";              (the file's own folder)
+const relativeImport = {
+  regex: "^(\\.\\.(/|$)|\\./.+/)",
+  message:
+    "Only a file's own folder is imported with ./. Reach any other folder by the alias: @/components/, @/features/, @/utils/, @/types.js.",
+};
+
+// Why: a feature puts components and utils together, and nothing below it reaches back up: a
+//      component is drawn, and a util is run, without any feature's state.
+// No:  import { useWidth } from "@/features/responsive/use-width.js";   (in components/, utils/)
+// Yes: the feature calls the hook and hands what it gives on as a prop or an argument.
+const featureImport = {
+  regex: "^@/features/",
+  message:
+    "Only a feature depends on a feature. Hand what it works out to a component as props, and put the logic both need in utils/.",
+};
+
+// Why: a util is logic alone, so it draws nothing.
+// No:  import { X } from "@/components/ui/x.js";   (in utils/, types.ts)
+const componentImport = {
+  regex: "^@/components/",
+  message: "utils/ and types.ts hold logic and shapes only: they depend on no component.",
+};
+
+// Why: components/ui/ holds the parts with one job. A part made of other parts is a composite,
+//      and belongs in components/.
+// No:  import { X } from "./x.js";   import { X } from "@/components/ui/x.js";   (in components/ui/)
+const otherComponentImport = {
+  regex: "^(@/components/|\\./)",
+  message:
+    "components/ui/ holds single-purpose parts that use no other component. Put a part made of several in components/.",
+};
+
+// Why: a component and a util give the same output for the same input. What keeps state, reads
+//      a context or runs an effect lives in features/.
+// No:  const [open, setOpen] = useState(false);   (in components/, utils/)
+// Yes: readonly open: boolean; readonly onOpenChange: (open: boolean) => void;   (props)
+//      useMemo, useCallback and useId stay allowed: they keep nothing of their own.
+const pureMessage =
+  "components/ and utils/ are pure: the same input gives the same output. Keep state, refs, context and effects in features/ and hand the result on as props or arguments.";
+const impureImports = [
+  {
+    name: "react",
+    importNames: [
+      "use",
+      "useActionState",
+      "useContext",
+      "useDeferredValue",
+      "useEffect",
+      "useEffectEvent",
+      "useImperativeHandle",
+      "useInsertionEffect",
+      "useLayoutEffect",
+      "useOptimistic",
+      "useReducer",
+      "useRef",
+      "useState",
+      "useSyncExternalStore",
+      "useTransition",
+    ],
+    message: pureMessage,
+  },
+  { name: "react-dom", importNames: ["useFormState", "useFormStatus"], message: pureMessage },
+  // React Flow's hooks read the canvas's store: a node or an edge is handed what it draws.
+  {
+    name: "@xyflow/react",
+    importNames: [
+      "useConnection",
+      "useEdges",
+      "useEdgesState",
+      "useHandleConnections",
+      "useInternalNode",
+      "useKeyPress",
+      "useNodeConnections",
+      "useNodeId",
+      "useNodes",
+      "useNodesData",
+      "useNodesInitialized",
+      "useNodesState",
+      "useOnSelectionChange",
+      "useOnViewportChange",
+      "useReactFlow",
+      "useStore",
+      "useStoreApi",
+      "useUpdateNodeInternals",
+      "useViewport",
+    ],
+    message: pureMessage,
+  },
+];
+
+// Why: what a function reads or changes outside itself (the page, storage, the clock, the
+//      network) makes its output depend on more than its input.
+// No:  const narrow = window.innerWidth < 640;   (in components/, utils/)
+// Yes: readonly narrow: boolean;                 (a prop: the feature measures the width)
+const outsideWorld = [
+  "window",
+  "document",
+  "globalThis",
+  "navigator",
+  "location",
+  "history",
+  "localStorage",
+  "sessionStorage",
+  "matchMedia",
+  "fetch",
+  "setTimeout",
+  "setInterval",
+  "requestAnimationFrame",
+  "ResizeObserver",
+  "IntersectionObserver",
+  "MutationObserver",
+].map((name) => ({
+  name,
+  message:
+    "components/ and utils/ are pure. Ask the browser in features/ and hand what it says on as props or arguments.",
+}));
+
 // er-chart-react is React components on React Flow: the React and accessibility rules apply.
 export default defineConfig({
+  // `@/x` is this package's own src/x (tsconfig.json `paths`), for the tests as for tsc.
+  resolve: { tsconfigPaths: true },
   fmt: {
     printWidth: 100,
     ignorePatterns: ["**/node_modules/**", "**/dist/**"],
@@ -240,8 +376,66 @@ export default defineConfig({
       "unicorn/no-useless-undefined": "off",
       // A view is put together from many parts.
       "import/max-dependencies": ["error", { max: 20 }],
+
+      // The layout of src (the top of this file): another folder is reached by its alias.
+      "no-restricted-imports": ["error", { patterns: [relativeImport] }],
     },
     overrides: [
+      // The shapes at the root of src are read by every part, so they read no part but utils.
+      {
+        files: ["src/types.ts", "src/schema.ts"],
+        rules: {
+          "no-restricted-imports": [
+            "error",
+            { patterns: [relativeImport, featureImport, componentImport] },
+          ],
+        },
+      },
+      // utils/: logic alone. No component, no feature, no state, nothing outside the function.
+      {
+        files: ["src/utils/**"],
+        rules: {
+          "no-restricted-imports": [
+            "error",
+            { paths: impureImports, patterns: [relativeImport, featureImport, componentImport] },
+          ],
+          "no-restricted-globals": ["error", ...outsideWorld],
+        },
+      },
+      // components/: pure components. No feature, no state, nothing outside the function.
+      {
+        files: ["src/components/**"],
+        rules: {
+          "no-restricted-imports": [
+            "error",
+            { paths: impureImports, patterns: [relativeImport, featureImport] },
+          ],
+          "no-restricted-globals": ["error", ...outsideWorld],
+        },
+      },
+      // components/ui/: the parts with one job. No other component either.
+      {
+        files: ["src/components/ui/**"],
+        rules: {
+          "no-restricted-imports": [
+            "error",
+            {
+              paths: impureImports,
+              patterns: [relativeImport, featureImport, otherComponentImport],
+            },
+          ],
+        },
+      },
+      // A part's test sits beside it: it imports the part, and the parts shown with it, by `./`.
+      {
+        files: ["src/components/ui/**/*.test.tsx"],
+        rules: {
+          "no-restricted-imports": [
+            "error",
+            { paths: impureImports, patterns: [relativeImport, featureImport, componentImport] },
+          ],
+        },
+      },
       // A test builds the props a framework would hand it, which takes an assertion, and nests
       // a callback deeper: describe, test, and a map inside a map.
       {

@@ -15,20 +15,16 @@ import { useCallback, useId, useMemo, useState } from "react";
 import type { ReactNode } from "react";
 import { LuMaximize } from "react-icons/lu";
 
-import { EnumNode } from "../../components/enum-node.js";
-import { ModelNode } from "../../components/model-node.js";
-import { RelationEdge } from "../../components/ui/relation-edge.js";
-import { RelationMarkers } from "../../components/ui/relation-markers.js";
-import type { DiagramTheme, LayoutPositions, Palette, WireStyle } from "../../schema.js";
-import type {
-  CanvasSchema,
-  DiagramNodeRef,
-  DiagramNodeType,
-  SchemaHighlight,
-} from "../../types.js";
-import { GRID } from "../engine/engine.js";
-import { resolvePalette } from "../theme/index.js";
-import { highlightEdges, markerPrefixFor, positionsOf, withGeometry } from "./graph.js";
+import { EnumNode } from "@/components/enum-node.js";
+import { ModelNode } from "@/components/model-node.js";
+import { RelationEdge } from "@/components/ui/relation-edge.js";
+import { RelationMarkers } from "@/components/ui/relation-markers.js";
+import type { DiagramTheme, LayoutPositions, Palette, WireStyle } from "@/schema.js";
+import type { CanvasSchema, DiagramNodeRef, DiagramNodeType, SchemaHighlight } from "@/types.js";
+import { GRID } from "@/utils/engine.js";
+import { highlightEdges, markerPrefixFor, positionsOf, withGeometry } from "@/utils/graph.js";
+import { resolvePalette } from "@/utils/theme/index.js";
+
 import { useActions } from "./use-actions.js";
 import type { SchemaCanvasActions } from "./use-actions.js";
 import { useCards } from "./use-cards.js";

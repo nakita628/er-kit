@@ -2,9 +2,9 @@ import { BaseEdge, EdgeLabelRenderer, getBezierPath, getSmoothStepPath } from "@
 import type { EdgeProps } from "@xyflow/react";
 import type { ReactNode } from "react";
 
-import { EDGE_BEND_RADIUS } from "../../features/engine/engine.js";
-import { edgeLabelClass, edgePathClass } from "../../features/styles/edge-classes.js";
-import type { RelationEdgeType } from "../../types.js";
+import type { RelationEdgeType } from "@/types.js";
+import { edgeLabelClass, edgePathClass } from "@/utils/edge-classes.js";
+import { EDGE_BEND_RADIUS } from "@/utils/engine.js";
 
 /**
  * An edge routed by the shared diagram geometry, handed in as `data.geometry`, so the canvas and

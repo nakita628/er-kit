@@ -32,17 +32,24 @@ the ER diagram: `er-chart-react` and this package stand side by side.
 ## Layout of the source
 
 ```
+src/types.ts                  a value as a driver takes it, and a table as the editor knows it
 src/components/ui             pure components with one job each: a flow node, the columns, the plan
-src/features/editor           `SqlEditor`: what it knows of the schema, its CodeMirror extensions
-src/features/flow             `FlowView`: the graph as React Flow draws it, and where each node sits
-src/features/params           the parameter fields, and what to bind for what was typed
-src/features/types            the inferred types as TypeScript reads them
-src/features/theme            the palettes, as CSS custom properties
-src/features/styles           the class names the views share
+src/features/editor           `SqlEditor`, and its CodeMirror extensions
+src/features/flow             `FlowView`, and the hook that lays its graph out
+src/utils                     logic, one job a file: what the editor completes and what a position
+                              names, the flow's graph and layout, what to bind, the inferred types
+src/utils/theme               the palettes, as CSS custom properties
 ```
 
-A feature holds its state, its effects and its pure functions, and uses the components. A
-component keeps no state: what it reads from a feature is a pure function or a type, never a hook.
+The dependencies run one way: `features` → `components` → `components/ui`, and each of them →
+`utils`. A component and a util are pure: no state, no effect, nothing asked of the browser. A
+feature keeps those, and hands what they come to on as props and arguments. `vp lint` holds a file
+to the part it is in (`vite.config.ts`).
+
+Another folder is imported by its alias, `@/utils/…` (`paths` in `tsconfig.json`), and only a file's
+own folder by `./`. `pnpm build` writes each alias out as a relative path in `dist`, and a package
+that depends on this one reads its types from there: `pnpm build:react` at the root builds them,
+and `pnpm lint` runs it first.
 
 [er-sql]: ../er-sql
 

@@ -3,8 +3,8 @@ import { Button } from "@heroui/react";
 import type { ReactNode } from "react";
 import { LuCopy } from "react-icons/lu";
 
-import { HEADING } from "../../features/styles/classes.js";
-import { formatType, rowNoteOf, typesSnippet } from "../../features/types/types.js";
+import { HEADING } from "@/utils/classes.js";
+import { formatType, rowNoteOf, typesSnippet } from "@/utils/inferred-types.js";
 
 /**
  * The statement's row and parameter types as TypeScript: what a driver hands back for each row,

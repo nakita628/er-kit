@@ -1,6 +1,6 @@
 import type { KeyboardEvent, RefObject } from "react";
 
-import { keyAction } from "./keys.js";
+import { keyAction } from "@/utils/key-action.js";
 
 /** The row and the column of a cell, as the grid marks them on it. */
 export type CellPlace = { readonly id: string; readonly field: string };

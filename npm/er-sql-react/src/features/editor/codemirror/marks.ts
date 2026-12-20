@@ -6,8 +6,8 @@ import { Decoration, EditorView } from "@codemirror/view";
 import type { DecorationSet } from "@codemirror/view";
 import type { Diagnostic } from "er-sql";
 
-import { clamp } from "../editor.js";
-import type { TextRange } from "../editor.js";
+import { clamp } from "@/utils/text-range.js";
+import type { TextRange } from "@/utils/text-range.js";
 
 /** Marks a stretch of the text (the picked node's clause), or clears the mark (null). */
 export const setHighlight: StateEffectType<TextRange | null> =

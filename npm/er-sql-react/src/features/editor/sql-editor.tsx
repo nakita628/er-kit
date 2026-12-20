@@ -27,14 +27,15 @@ import type { Diagnostic, Dialect } from "er-sql";
 import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import type { ReactNode } from "react";
 
-import { resolvePalette, themeVariables } from "../theme/index.js";
-import type { Palette, Theme } from "../theme/index.js";
-import { schemaHover } from "./codemirror/hover.js";
-import { sqlLanguage } from "./codemirror/language.js";
-import { analysisMarks, setDiagnostics, setHighlight } from "./codemirror/marks.js";
-import { sqlEditorTheme } from "./codemirror/theme.js";
-import { clamp } from "./editor.js";
-import type { EditorTable, TextRange } from "./editor.js";
+import { schemaHover } from "@/features/editor/codemirror/hover.js";
+import { sqlLanguage } from "@/features/editor/codemirror/language.js";
+import { analysisMarks, setDiagnostics, setHighlight } from "@/features/editor/codemirror/marks.js";
+import { sqlEditorTheme } from "@/features/editor/codemirror/theme.js";
+import type { EditorTable } from "@/types.js";
+import { clamp } from "@/utils/text-range.js";
+import type { TextRange } from "@/utils/text-range.js";
+import { resolvePalette, themeVariables } from "@/utils/theme/index.js";
+import type { Palette, Theme } from "@/utils/theme/index.js";
 
 const NO_PALETTE: Partial<Palette> = {};
 const NO_DIAGNOSTICS: readonly Diagnostic[] = [];

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { LuExternalLink } from "react-icons/lu";
 
-import type { DiagramNodeRef, OpenNode } from "../../types.js";
+import type { DiagramNodeRef, OpenNode } from "@/types.js";
 
 /**
  * The way into a node's page: one click, on something you can see. `nodrag`/`nopan` keep React

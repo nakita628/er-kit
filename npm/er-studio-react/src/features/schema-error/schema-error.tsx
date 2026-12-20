@@ -1,8 +1,8 @@
 import { useState } from "react";
 import type { ReactNode } from "react";
 
-import { ErrorBand, ErrorChip } from "../../components/ui/error-details.js";
-import type { FileDiagnostic } from "./problems.js";
+import { ErrorBand, ErrorChip } from "@/components/ui/error-details.js";
+import type { FileDiagnostic } from "@/utils/problems.js";
 
 /** A broken schema across the page, with what the page shows meanwhile (`note`). */
 export function SchemaErrorBanner(props: {

@@ -1,6 +1,6 @@
 import type { KeyboardEvent, ReactNode } from "react";
 
-import type { DataField } from "../../types.js";
+import type { DataField } from "@/types.js";
 
 export type CellInputProps = {
   readonly field: DataField;

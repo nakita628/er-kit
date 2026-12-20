@@ -78,19 +78,24 @@ src/schema.ts                 the shapes a canvas is handed
 src/types.ts                  the schema as the canvas draws it, React Flow's nodes and edges
 src/components/ui             pure components with one job each: a card's header, an edge, a toolbar
 src/components                pure components put together from those: a model's card, the list
-src/features/schema-canvas    `SchemaCanvas`, and which of its two views is shown
-src/features/diagram          React Flow's canvas: the graph, the wires' geometry, the fit and focus
-src/features/list             what a card of the list says of its relations
-src/features/engine           er-chart as the canvas reads it, with what is asked per model kept
-src/features/labels           a field's type label and detail line, without er-chart
+src/features/schema-canvas    `SchemaCanvas`: which of its two views is shown
+src/features/diagram          React Flow's canvas: its cards, its wires as measured, the fit and focus
 src/features/export           the diagram as an SVG or a PNG file, and the download
-src/features/theme            the palettes, as CSS custom properties
-src/features/responsive       the width a view turns narrow at, and the hook that measures it
-src/features/styles           the class names and measures a card and an edge are drawn with
+src/features/responsive       the hook that measures a view's width
+src/utils                     logic, one job a file: the graph React Flow draws, where its wires run,
+                              a field's labels, what a card of the list says, the class names
+src/utils/theme               the palettes, as CSS custom properties
 ```
 
-A feature holds its state, its effects and its pure functions, and uses the components. A
-component keeps no state: what it reads from a feature is a pure function or a type, never a hook.
+The dependencies run one way: `features` → `components` → `components/ui`, and each of them →
+`utils`. A component and a util are pure: no state, no effect, nothing asked of the browser. A
+feature keeps those, and hands what they come to on as props and arguments. `vp lint` holds a file
+to the part it is in (`vite.config.ts`).
+
+Another folder is imported by its alias, `@/utils/…` (`paths` in `tsconfig.json`), and only a file's
+own folder by `./`. `pnpm build` writes each alias out as a relative path in `dist`, and a package
+that depends on this one reads its types from there: `pnpm build:react` at the root builds them,
+and `pnpm lint` runs it first.
 
 [React Flow]: https://reactflow.dev
 [er-chart]: ../er-chart

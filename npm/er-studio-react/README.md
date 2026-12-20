@@ -61,27 +61,34 @@ component under them is pure.
 ## Layout of the source
 
 ```
+src/types.ts                    where a link leads, a field as the studios show it, a query's run
 src/components/ui               pure components with one job each: a code block, a mark, a layout
 src/components                  pure components put together from those: the panels, the result pane
 src/features/shell              `StudioShell`
 src/features/split              `SplitPane`: the share of two panes, dragged and remembered
-src/features/command-palette    `CommandPalette`: its chord, its ranking, a schema's entries
-src/features/fields             `FieldsTable`, and a model's fields and relations as it reads them
-src/features/docs               `DocsView`, and the anchors its sections are found by
-src/features/schema-error       the schema's error line, and the problems summed up
+src/features/command-palette    `CommandPalette`: its chord, and a schema's entries
+src/features/fields             `FieldsTable`
+src/features/docs               `DocsView`
+src/features/schema-error       the schema's error line
 src/features/clipboard          `CopyButton`, and writing to the clipboard
-src/features/run                a query's run, and the words the page says about it
-src/features/highlight          code cut into tokens, each with its colour
-src/features/routes             where a link leads, said without a router
-src/features/search             where a search matched a text, and a value settled after typing
+src/features/search             a value settled after typing
 src/features/theme              light or dark: chosen, remembered, and put on the page
-src/features/responsive         the widths a part turns narrow at, and the hook that measures it
+src/features/responsive         the hook that measures a part's width
 src/features/storage            what the studio remembers in the browser
-src/features/styles             the class names the parts share
+src/utils                       logic, one job a file: a model's relations, the fields a search keeps,
+                                a run's table and the words for it, code cut into tokens, the
+                                palette's ranking, the docs' anchors, the class names
 ```
 
-A feature holds its state, its effects and its pure functions, and uses the components. A
-component keeps no state: what it reads from a feature is a pure function or a type, never a hook.
+The dependencies run one way: `features` → `components` → `components/ui`, and each of them →
+`utils`. A component and a util are pure: no state, no effect, nothing asked of the browser. A
+feature keeps those, and hands what they come to on as props and arguments. `vp lint` holds a file
+to the part it is in (`vite.config.ts`).
+
+Another folder is imported by its alias, `@/utils/…` (`paths` in `tsconfig.json`), and only a file's
+own folder by `./`. `pnpm build` writes each alias out as a relative path in `dist`, and a package
+that depends on this one reads its types from there: `pnpm build:react` at the root builds them,
+and `pnpm lint` runs it first.
 
 ## License
 

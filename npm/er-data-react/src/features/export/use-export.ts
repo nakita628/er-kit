@@ -1,10 +1,11 @@
 import { toast } from "@heroui/react";
 import { useCallback } from "react";
 
-import type { ResultExport } from "../../components/ui/export-menu.js";
-import { writeClipboard } from "../clipboard/clipboard.js";
-import { toCsv, toJson, toTsv } from "../rows/rows.js";
-import type { DataRow } from "../rows/rows.js";
+import type { ResultExport } from "@/components/ui/export-menu.js";
+import { writeClipboard } from "@/features/clipboard/clipboard.js";
+import type { DataRow } from "@/types.js";
+import { toCsv, toJson, toTsv } from "@/utils/serialize-rows.js";
+
 import { downloadBlob } from "./download.js";
 
 /** What was copied, and whether the clipboard took it. */

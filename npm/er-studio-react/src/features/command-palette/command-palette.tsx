@@ -1,8 +1,9 @@
 import { useState } from "react";
 import type { ReactNode } from "react";
 
-import { CommandPaletteView } from "../../components/ui/command-palette-view.js";
-import type { PaletteEntry } from "../../components/ui/command-palette-view.js";
+import { CommandPaletteView } from "@/components/ui/command-palette-view.js";
+import type { PaletteEntry } from "@/components/ui/command-palette-view.js";
+
 import { useChord } from "./use-chord.js";
 
 /**

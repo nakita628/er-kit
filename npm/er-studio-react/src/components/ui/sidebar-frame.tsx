@@ -3,8 +3,8 @@ import { Button } from "@heroui/react";
 import type { ReactNode } from "react";
 import { LuMoon, LuPanelLeft, LuSun } from "react-icons/lu";
 
-import type { LinkRenderer, StudioTarget } from "../../features/routes/routes.js";
-import { CODE, HEADING } from "../../features/styles/classes.js";
+import type { LinkRenderer, StudioTarget } from "@/types.js";
+import { CODE, HEADING } from "@/utils/classes.js";
 
 export type NavItem = {
   readonly id: string;

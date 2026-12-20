@@ -1,7 +1,7 @@
 import type { KeyboardEvent, PointerEvent, ReactNode, RefObject } from "react";
 
-import { splitGrid } from "../../features/split/split.js";
-import type { Direction } from "../../features/split/split.js";
+import { splitGrid } from "@/utils/split.js";
+import type { Direction } from "@/utils/split.js";
 
 const HANDLE_PX = 6;
 

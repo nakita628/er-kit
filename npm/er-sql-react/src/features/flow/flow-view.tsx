@@ -13,10 +13,11 @@ import { useCallback, useMemo } from "react";
 import type { ReactNode } from "react";
 import { LuLayoutGrid } from "react-icons/lu";
 
-import { FlowNode } from "../../components/ui/flow-node.js";
-import { resolvePalette, themeVariables } from "../theme/index.js";
-import type { Palette, Theme } from "../theme/index.js";
-import { reactFlowVariables } from "../theme/react-flow.js";
+import { FlowNode } from "@/components/ui/flow-node.js";
+import { resolvePalette, themeVariables } from "@/utils/theme/index.js";
+import type { Palette, Theme } from "@/utils/theme/index.js";
+import { reactFlowVariables } from "@/utils/theme/react-flow.js";
+
 import { useFlow } from "./use-flow.js";
 
 const NODE_TYPES = { flow: FlowNode } as const;

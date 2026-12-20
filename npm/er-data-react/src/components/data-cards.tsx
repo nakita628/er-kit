@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
 import { LuChevronDown, LuPencil, LuTrash2 } from "react-icons/lu";
 
-import { displayCell, rowId } from "../features/rows/rows.js";
-import type { DataRow } from "../features/rows/rows.js";
-import type { DataField } from "../types.js";
-import { MarkedText } from "./ui/marked-text.js";
+import { MarkedText } from "@/components/ui/marked-text.js";
+import type { DataField, DataRow } from "@/types.js";
+import { displayCell } from "@/utils/cell-text.js";
+import { rowId } from "@/utils/row-key.js";
 
 /** How many columns a closed card reads out: enough to tell one row from the next. */
 const SUMMARY_COLUMNS = 2;

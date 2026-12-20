@@ -1,9 +1,10 @@
 import type { ReactNode } from "react";
 
-import { SplitLayout } from "../../components/ui/split-layout.js";
-import { SPLIT_STACK_WIDTH, splitDirection } from "../responsive/responsive.js";
-import { useWidth } from "../responsive/use-width.js";
-import type { Direction } from "./split.js";
+import { SplitLayout } from "@/components/ui/split-layout.js";
+import { useWidth } from "@/features/responsive/use-width.js";
+import { SPLIT_STACK_WIDTH, splitDirection } from "@/utils/responsive.js";
+import type { Direction } from "@/utils/split.js";
+
 import { useSplit } from "./use-split.js";
 
 type Props = {

@@ -53,25 +53,31 @@ import { DataGrid, ResultTable } from "er-data-react";
 ## Layout of the source
 
 ```
-src/types.ts                  what the views are told of a table's columns
+src/types.ts                  what the views are told of a table's columns, and a row's values
 src/components/ui             pure components with one job each: a cell's input, a menu, the pager
 src/components                pure components put together from those: the grid, the cards, the form
 src/features/data-grid        `DataGrid`, and the keys it is driven with
 src/features/result-table     `ResultTable`
-src/features/editing          what an edit comes to, and the edits under way
-src/features/columns          the columns folded away, and how they are remembered
+src/features/editing          the edits under way, and the run they are sent in
+src/features/columns          the columns folded away, as the browser remembers them
 src/features/export           the rows as a file or on the clipboard
-src/features/rows             a cell's text, a row's identity, sorting, filtering, CSV / TSV / JSON
-src/features/paging           where a page of rows sits among all of them
-src/features/search           where a search matched a text
-src/features/theme            the palettes, as CSS custom properties
-src/features/responsive       the width a view turns narrow at, and the hook that measures it
+src/features/responsive       the hook that measures a view's width
 src/features/clipboard        writing to the clipboard
 src/features/storage          what a view remembers in the browser
+src/utils                     logic, one job a file: a cell's text, a row's key, sorting, filtering,
+                              CSV / TSV / JSON, what an edit comes to, paging, where a search matched
+src/utils/theme               the palettes, as CSS custom properties
 ```
 
-A feature holds its state, its effects and its pure functions, and uses the components. A
-component keeps no state: what it reads from a feature is a pure function or a type, never a hook.
+The dependencies run one way: `features` → `components` → `components/ui`, and each of them →
+`utils`. A component and a util are pure: no state, no effect, nothing asked of the browser. A
+feature keeps those, and hands what they come to on as props and arguments. `vp lint` holds a file
+to the part it is in (`vite.config.ts`).
+
+Another folder is imported by its alias, `@/utils/…` (`paths` in `tsconfig.json`), and only a file's
+own folder by `./`. `pnpm build` writes each alias out as a relative path in `dist`, and a package
+that depends on this one reads its types from there: `pnpm build:react` at the root builds them,
+and `pnpm lint` runs it first.
 
 ## License
 

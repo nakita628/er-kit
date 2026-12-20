@@ -1,7 +1,8 @@
 import { describe, expect, test } from "vite-plus/test";
 
+import { isChord, shortcutLabel } from "@/utils/shortcut.js";
+
 import { schemaEntries } from "./schema-entries.js";
-import { isChord, shortcutLabel } from "./shortcut.js";
 
 describe("schemaEntries", () => {
   const schema = {

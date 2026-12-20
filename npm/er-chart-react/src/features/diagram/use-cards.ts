@@ -2,10 +2,10 @@ import { useEdgesState, useNodesState } from "@xyflow/react";
 import type { Edge, OnEdgesChange, OnNodesChange } from "@xyflow/react";
 import { useEffect, useEffectEvent, useMemo, useState } from "react";
 
-import type { LayoutPositions } from "../../schema.js";
-import type { CanvasSchema, DiagramNodeType, OpenNode, SchemaHighlight } from "../../types.js";
-import { positionsFor } from "../engine/engine.js";
-import { buildEdges, buildNodes, paintNodes, positionsOf } from "./graph.js";
+import type { LayoutPositions } from "@/schema.js";
+import type { CanvasSchema, DiagramNodeType, OpenNode, SchemaHighlight } from "@/types.js";
+import { positionsFor } from "@/utils/engine.js";
+import { buildEdges, buildNodes, paintNodes, positionsOf } from "@/utils/graph.js";
 
 const NO_EDGES: Edge[] = [];
 

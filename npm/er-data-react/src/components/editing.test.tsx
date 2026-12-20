@@ -1,11 +1,12 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, test } from "vite-plus/test";
 
-import type { DataField } from "../types.js";
+import { CellInput } from "@/components/ui/cell-input.js";
+import type { DataField } from "@/types.js";
+
 import { DataCards } from "./data-cards.js";
 import { DataGridView } from "./data-grid-view.js";
 import { DataToolbar } from "./data-toolbar.js";
-import { CellInput } from "./ui/cell-input.js";
 
 const ID: DataField = {
   name: "id",

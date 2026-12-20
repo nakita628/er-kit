@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef } from "react";
 
-import { isChord } from "./shortcut.js";
+import { isChord } from "@/utils/shortcut.js";
 
 /** Calls `onChord` on Meta/Control + `key`, from anywhere on the page. */
 export function useChord(key: string, onChord: () => void): void {

@@ -1,10 +1,10 @@
 import { useCallback, useState } from "react";
 import type { ReactNode } from "react";
 
-import { ShellLayout } from "../../components/ui/shell-layout.js";
-import { isUnder, SHELL_NARROW_WIDTH, sidebarShown } from "../responsive/responsive.js";
-import { useWidth } from "../responsive/use-width.js";
-import { loadString, saveString } from "../storage/storage.js";
+import { ShellLayout } from "@/components/ui/shell-layout.js";
+import { useWidth } from "@/features/responsive/use-width.js";
+import { loadString, saveString } from "@/features/storage/storage.js";
+import { isUnder, SHELL_NARROW_WIDTH, sidebarShown } from "@/utils/responsive.js";
 
 const FOLDED = "folded";
 

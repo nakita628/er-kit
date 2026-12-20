@@ -1,9 +1,11 @@
 import { useNodesInitialized, useReactFlow, useStore } from "@xyflow/react";
 import { useCallback, useEffect, useState } from "react";
 
-import { diagramBounds, sameViewport } from "./geometry.js";
-import type { DiagramGeometry, ViewportState } from "./geometry.js";
-import { settle } from "./settle.js";
+import { diagramBounds } from "@/utils/geometry.js";
+import type { DiagramGeometry } from "@/utils/geometry.js";
+import { settle } from "@/utils/settle.js";
+import { sameViewport } from "@/utils/viewport.js";
+import type { ViewportState } from "@/utils/viewport.js";
 
 const PADDING = 0.1;
 

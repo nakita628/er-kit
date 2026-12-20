@@ -1,9 +1,9 @@
 import { SearchField } from "@heroui/react";
 import type { ReactNode } from "react";
 
-import { ColumnsPicker } from "./ui/columns-picker.js";
-import { ExportMenu } from "./ui/export-menu.js";
-import type { ResultExport } from "./ui/export-menu.js";
+import { ColumnsPicker } from "@/components/ui/columns-picker.js";
+import { ExportMenu } from "@/components/ui/export-menu.js";
+import type { ResultExport } from "@/components/ui/export-menu.js";
 
 export type ResultToolbarProps = {
   readonly query: string;

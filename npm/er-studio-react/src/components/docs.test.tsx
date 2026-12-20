@@ -1,10 +1,11 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, test } from "vite-plus/test";
 
-import type { Docs } from "../features/docs/docs.js";
+import { Toc } from "@/components/ui/docs-toc.js";
+import type { Docs } from "@/utils/docs.js";
+
 import { Models } from "./docs-models.js";
 import { Types } from "./docs-types.js";
-import { Toc } from "./ui/docs-toc.js";
 
 const DOCS: Docs = {
   models: [

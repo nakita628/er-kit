@@ -11,8 +11,8 @@ import {
 import { LanguageSupport } from "@codemirror/language";
 import type { Dialect } from "er-sql";
 
-import { namespaceOf } from "../editor.js";
-import type { EditorTable } from "../editor.js";
+import type { EditorTable } from "@/types.js";
+import { namespaceOf } from "@/utils/completion.js";
 
 const DIALECTS = { postgresql: PostgreSQL, mysql: MySQL, sqlite: SQLite } as const;
 

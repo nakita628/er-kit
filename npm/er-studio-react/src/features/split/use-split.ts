@@ -1,10 +1,11 @@
 import { useCallback, useRef, useState } from "react";
 import type { KeyboardEvent, PointerEvent, RefObject } from "react";
 
-import { loadString, saveString } from "../storage/storage.js";
+import { loadString, saveString } from "@/features/storage/storage.js";
+import { clampRatio, parseRatio, ratioAfterKey, ratioAt } from "@/utils/split.js";
+import type { Direction } from "@/utils/split.js";
+
 import { followPointer } from "./follow-pointer.js";
-import { clampRatio, parseRatio, ratioAfterKey, ratioAt } from "./split.js";
-import type { Direction } from "./split.js";
 
 export type Split = {
   readonly container: RefObject<HTMLDivElement | null>;

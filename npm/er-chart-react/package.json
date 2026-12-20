@@ -21,12 +21,12 @@
   ],
   "exports": {
     ".": {
-      "types": "./src/index.ts",
+      "types": "./dist/index.d.ts",
       "default": "./src/index.ts"
     },
     "./labels": {
-      "types": "./src/features/labels/labels.ts",
-      "default": "./src/features/labels/labels.ts"
+      "types": "./dist/utils/labels.d.ts",
+      "default": "./src/utils/labels.ts"
     },
     "./tailwind.css": "./src/tailwind.css",
     "./package.json": "./package.json"
@@ -38,15 +38,15 @@
         "default": "./dist/index.js"
       },
       "./labels": {
-        "types": "./dist/features/labels/labels.d.ts",
-        "default": "./dist/features/labels/labels.js"
+        "types": "./dist/utils/labels.d.ts",
+        "default": "./dist/utils/labels.js"
       },
       "./tailwind.css": "./dist/tailwind.css",
       "./package.json": "./package.json"
     }
   },
   "scripts": {
-    "build": "rm -rf dist && tsc && find dist -name '*.test.*' -delete && cp src/tailwind.css dist/tailwind.css",
+    "build": "rm -rf dist && tsc && find dist -name '*.test.*' -delete && node ../../scripts/resolve-aliases.mjs dist && cp src/tailwind.css dist/tailwind.css",
     "fmt": "vp fmt",
     "fmt:check": "vp fmt --check",
     "knip": "knip --treat-config-hints-as-errors",

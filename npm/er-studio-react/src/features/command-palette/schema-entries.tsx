@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { LuDot, LuKeyRound, LuLink, LuList, LuTable } from "react-icons/lu";
 
-import type { PaletteEntry } from "../../components/ui/command-palette-view.js";
+import type { PaletteEntry } from "@/components/ui/command-palette-view.js";
 
 /** The schema as the palette lists it: its models with their fields, and its enums. */
 export type PaletteSchema = {

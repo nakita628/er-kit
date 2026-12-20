@@ -1,13 +1,14 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, test } from "vite-plus/test";
 
-import { enumUses } from "../features/fields/fields.js";
-import type { LinkRenderer } from "../features/routes/routes.js";
+import { CodeBlock } from "@/components/ui/code-block.js";
+import { EnumView } from "@/components/ui/enum-view.js";
+import { SidebarFrame } from "@/components/ui/sidebar-frame.js";
+import type { LinkRenderer } from "@/types.js";
+import { enumUses } from "@/utils/enum-uses.js";
+
 import { DetailsPanel } from "./details-panel.js";
 import { FieldsTableView } from "./fields-table-view.js";
-import { CodeBlock } from "./ui/code-block.js";
-import { EnumView } from "./ui/enum-view.js";
-import { SidebarFrame } from "./ui/sidebar-frame.js";
 
 /** A link as a plain anchor, its target written into the href. */
 const link: LinkRenderer = ({ target, className, children }) => (

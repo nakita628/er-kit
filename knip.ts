@@ -6,6 +6,9 @@
 import type { KnipConfig } from "knip";
 
 export default {
+  // What each React package's `build` runs (`node ../../scripts/resolve-aliases.mjs dist`): the
+  // path is written from the package, so knip does not find it from here.
+  entry: ["scripts/*.mjs"],
   // Installed outside npm: Bazelisk (`.bazelversion`) and uv, which the scripts call.
   ignoreBinaries: ["bazel", "uv"],
   // What `vp lint` runs the type-aware rules with (`options.typeAware` in vite.config.ts):

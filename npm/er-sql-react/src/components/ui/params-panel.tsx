@@ -1,9 +1,9 @@
 import type { Parameter } from "er-sql";
 import type { ReactNode } from "react";
 
-import { defaultParamInput, paramKey } from "../../features/params/params.js";
-import { HEADING } from "../../features/styles/classes.js";
-import { tsUnion } from "../../features/types/types.js";
+import { HEADING } from "@/utils/classes.js";
+import { tsUnion } from "@/utils/inferred-types.js";
+import { defaultParamInput, paramKey } from "@/utils/params.js";
 
 /**
  * One field per placeholder, labelled by what the analysis learned of it: its type and where it

@@ -1,9 +1,10 @@
 import type { Theme } from "er-chart-react";
 import { useCallback, useLayoutEffect, useState } from "react";
 
-import { loadString, saveString } from "../storage/storage.js";
+import { loadString, saveString } from "@/features/storage/storage.js";
+import { nextTheme, resolveTheme } from "@/utils/theme-choice.js";
+
 import { applyTheme, prefersDark } from "./document.js";
-import { nextTheme, resolveTheme } from "./theme-choice.js";
 
 /**
  * Light or dark, remembered under `storageKey` (the system's preference until someone chooses),

@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
-import { IconCopyButton } from "../../components/ui/icon-copy-button.js";
+import { IconCopyButton } from "@/components/ui/icon-copy-button.js";
+
 import { copyText } from "./copy-text.js";
 
 /** The one way anything is put on the clipboard: a cell, a row, a field name. */

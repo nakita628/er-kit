@@ -21,7 +21,7 @@ import {
   LuUpload,
 } from "react-icons/lu";
 
-import { keyedLines, nodeLines } from "../../features/flow/flow-layout.js";
+import { keyedLines, nodeLines } from "@/utils/flow-layout.js";
 
 export type FlowNodeType = Node<{ readonly node: GraphNode }, "flow">;
 

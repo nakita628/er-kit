@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import type { ComponentProps, ReactNode } from "react";
 
-import { FieldsTableView } from "../../components/fields-table-view.js";
+import { FieldsTableView } from "@/components/fields-table-view.js";
 
 /**
  * A model's fields, the one a link named (`highlight`) brought into view: a model of forty fields

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { LuCircleAlert, LuInfo, LuTriangleAlert } from "react-icons/lu";
 
-import { CODE } from "../../features/styles/classes.js";
+import { CODE } from "@/utils/classes.js";
 
 export type ListedDiagnostic = {
   readonly severity: "error" | "warning" | "info";

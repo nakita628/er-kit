@@ -1,10 +1,11 @@
 // What the pointer rests on: a table shows what it is and its columns, a column its type. What a
-// position names is decided by `../editor.ts`; this draws it.
+// position names is decided by `utils/names.ts`; this draws it.
 import type { Extension } from "@codemirror/state";
 import { hoverTooltip } from "@codemirror/view";
 
-import { namedAt } from "../editor.js";
-import type { EditorTable, Named } from "../editor.js";
+import type { EditorTable } from "@/types.js";
+import { namedAt } from "@/utils/names.js";
+import type { Named } from "@/utils/names.js";
 
 function element<K extends keyof HTMLElementTagNameMap>(tag: K, text: string, className = "") {
   const node = document.createElement(tag);

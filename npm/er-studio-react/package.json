@@ -21,7 +21,7 @@
   ],
   "exports": {
     ".": {
-      "types": "./src/index.ts",
+      "types": "./dist/index.d.ts",
       "default": "./src/index.ts"
     },
     "./tailwind.css": "./src/tailwind.css",
@@ -38,7 +38,7 @@
     }
   },
   "scripts": {
-    "build": "rm -rf dist && tsc && find dist -name '*.test.*' -delete && cp src/tailwind.css dist/tailwind.css",
+    "build": "rm -rf dist && tsc && find dist -name '*.test.*' -delete && node ../../scripts/resolve-aliases.mjs dist && cp src/tailwind.css dist/tailwind.css",
     "fmt": "vp fmt",
     "fmt:check": "vp fmt --check",
     "knip": "knip --treat-config-hints-as-errors",

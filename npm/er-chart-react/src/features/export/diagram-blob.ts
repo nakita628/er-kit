@@ -2,8 +2,8 @@
 // and a PNG drawn from it through a canvas. This is where the package touches the DOM; nothing here
 // knows React. Saving the file is `downloadBlob` (`download.ts`); Node-side PNGs are er-chart's
 // `renderPng`.
-import type { DiagramInput } from "../../schema.js";
-import { renderDiagramSvg } from "../engine/engine.js";
+import type { DiagramInput } from "@/schema.js";
+import { renderDiagramSvg } from "@/utils/engine.js";
 
 const SVG_TYPE = "image/svg+xml;charset=utf-8";
 

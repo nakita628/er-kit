@@ -2,11 +2,11 @@ import { fieldTypeLabel } from "er-chart-react/labels";
 import type { ReactNode } from "react";
 import { LuArrowRight } from "react-icons/lu";
 
-import { CARDINALITY_LABELS } from "../features/fields/fields.js";
-import type { RelationView, StudioField } from "../features/fields/fields.js";
-import type { LinkRenderer } from "../features/routes/routes.js";
-import { CODE, HEADING } from "../features/styles/classes.js";
-import { FieldMark } from "./ui/field-mark.js";
+import { FieldMark } from "@/components/ui/field-mark.js";
+import type { LinkRenderer, StudioField } from "@/types.js";
+import { CODE, HEADING } from "@/utils/classes.js";
+import { CARDINALITY_LABELS } from "@/utils/relations.js";
+import type { RelationView } from "@/utils/relations.js";
 
 const NONE: readonly string[] = [];
 

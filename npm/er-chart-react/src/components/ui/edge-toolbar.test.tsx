@@ -4,7 +4,8 @@ import type { ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, test } from "vite-plus/test";
 
-import type { EdgeGeometry, RelationEdgeType } from "../../types.js";
+import type { EdgeGeometry, RelationEdgeType } from "@/types.js";
+
 import { DiagramToolbar } from "./diagram-toolbar.js";
 import { RelationEdge } from "./relation-edge.js";
 

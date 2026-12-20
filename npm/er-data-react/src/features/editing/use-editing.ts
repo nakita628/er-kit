@@ -1,12 +1,14 @@
 import { useState } from "react";
 
-import type { CellEdit } from "../../components/data-grid-view.js";
-import type { DataField, Draft } from "../../types.js";
-import { editableText, keyOf, rowId } from "../rows/rows.js";
-import type { DataRow } from "../rows/rows.js";
-import { planCell, planForm } from "./editing.js";
-import type { EditPlan } from "./editing.js";
-import { draftOf, inputError } from "./input.js";
+import type { CellEdit } from "@/components/data-grid-view.js";
+import type { DataField, DataRow, Draft } from "@/types.js";
+import { editableText } from "@/utils/cell-text.js";
+import { draftOf } from "@/utils/draft.js";
+import { planCell, planForm } from "@/utils/editing.js";
+import type { EditPlan } from "@/utils/editing.js";
+import { inputError } from "@/utils/input.js";
+import { keyOf, rowId } from "@/utils/row-key.js";
+
 import { useRun } from "./use-run.js";
 
 /** What the host does with an edit; each may return a promise, which the views wait for. */

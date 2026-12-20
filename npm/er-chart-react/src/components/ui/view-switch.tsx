@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { LuList, LuWorkflow } from "react-icons/lu";
 
-import type { SchemaView } from "../../types.js";
+import type { SchemaView } from "@/types.js";
 
 const BUTTON =
   "inline-flex min-h-9 cursor-pointer items-center gap-1.5 px-3 text-[13px] aria-pressed:bg-(--erk-accent) aria-pressed:text-white";

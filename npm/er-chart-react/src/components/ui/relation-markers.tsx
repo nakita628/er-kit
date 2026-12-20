@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { cardinalityMarker, MARKER_PREFIX } from "../../features/diagram/graph.js";
+import { cardinalityMarker, MARKER_PREFIX } from "@/utils/graph.js";
 
 // IE (crow's foot) notation, drawn towards the card the end touches: the inner symbol is the
 // maximum (a bar for one, the foot for many), the outer one the minimum (a bar for mandatory, a

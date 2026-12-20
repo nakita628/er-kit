@@ -9,8 +9,8 @@ import {
 import type { Edge, Node, OnEdgesChange, OnNodesChange } from "@xyflow/react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
-import { flowEdges, flowNodes } from "./flow-graph.js";
-import { autoLayout } from "./flow-layout.js";
+import { flowEdges, flowNodes } from "@/utils/flow-graph.js";
+import { autoLayout } from "@/utils/flow-layout.js";
 
 type FlowNode = Node<{ readonly node: GraphNode }, "flow">;
 
